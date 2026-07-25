@@ -6,10 +6,10 @@
 
 | 特典 | URL |
 |------|-----|
-| 特典一覧 | https://shunki844.github.io/tanashun-line-tokuten/ |
-| 失敗回避チェックリスト | https://shunki844.github.io/tanashun-line-tokuten/checklist/ |
-| 売上管理表（利益管理） | https://shunki844.github.io/tanashun-line-tokuten/profit/ |
-| ニッチ商品リサーチシート | https://shunki844.github.io/tanashun-line-tokuten/research/ |
+| 特典一覧 | https://tanashun28.github.io/tanashun-line-tokuten/ |
+| 失敗回避チェックリスト | https://tanashun28.github.io/tanashun-line-tokuten/checklist/ |
+| 売上管理表（利益管理） | https://tanashun28.github.io/tanashun-line-tokuten/profit/ |
+| ニッチ商品リサーチシート | https://tanashun28.github.io/tanashun-line-tokuten/research/ |
 
 ## ローカル更新後の反映
 
