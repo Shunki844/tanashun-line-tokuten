@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国内物販 失敗回避チェックリスト｜たなしゅんの物販チャンネル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #1a1a2e;
+      --accent: #e94560;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #2d2d3a;
+      --muted: #6b6b7b;
+      --border: #e8e8ef;
+      --green: #1f8a4c;
+      --green-bg: #e8f7ee;
+      --danger: #c62828;
+      --yellow: #f9a825;
+      --blue-soft: #e0f2fe;
+      --shadow: 0 4px 18px rgba(26, 26, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(ellipse at 8% 0%, #ffe4e6 0%, transparent 42%),
+        radial-gradient(ellipse at 92% 8%, #e0f2fe 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 45%, #e94560 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 26px 26px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .site-header .deco {
+      position: absolute;
+      opacity: 0.14;
+      pointer-events: none;
+      font-size: 2.8rem;
+      animation: floaty 4s ease-in-out infinite;
+    }
+    .deco.d1 { right: 8%; top: 16%; }
+    .deco.d2 { right: 22%; bottom: 14%; font-size: 2.2rem; animation-delay: .7s; }
+    .deco.d3 { right: 38%; top: 12%; font-size: 1.8rem; animation-delay: 1.3s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header .subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.02rem);
+      font-weight: 500;
+      opacity: 0.93;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-note {
+      font-size: 11px;
+      opacity: 0.68;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Flow */
+    .flow-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .flow-title {
+      text-align: center;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1 1 100px;
+      max-width: 140px;
+      background: linear-gradient(180deg, #fff5f7, #fff);
+      border: 2px solid #fecdd3;
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .flow-step .illust { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+    .flow-step .num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .flow-step h3 { font-size: 0.78rem; font-weight: 900; color: var(--main); line-height: 1.35; }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+
+    @media (max-width: 640px) {
+      .flow-arrow { width: 100%; justify-content: center; transform: rotate(90deg); }
+      .flow-step { max-width: none; }
+    }
+
+    .self-ship-banner {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, #ecfdf5, #f0fdf4);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .self-ship-banner .big { font-size: 1.8rem; line-height: 1; }
+    .self-ship-banner strong { display: block; color: #047857; margin-bottom: 2px; font-size: 0.9rem; }
+    .self-ship-banner span { font-size: 0.78rem; color: #065f46; }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    /* Mistakes */
+    .mistake-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .mistake-item {
+      background: linear-gradient(180deg, #fff, #fafafa);
+      border-radius: 14px;
+      padding: 16px 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+    }
+
+    .mistake-item .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mistake-item .icon-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .mistake-item h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--main);
+      line-height: 1.4;
+    }
+
+    .mistake-item h3 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--main);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .contrast { display: grid; gap: 7px; }
+
+    .row-ng, .row-ok, .row-tip {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .row-ng { background: #fff0f2; color: #8b1e30; }
+    .row-ok { background: var(--green-bg); color: #145a32; }
+    .row-tip { background: #fff8e7; color: #6b4e00; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--main);
+      color: #fff;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td { background: #fafafc; }
+    tr:last-child td { border-bottom: none; }
+
+    .blank {
+      display: inline-block;
+      min-width: 64px;
+      border-bottom: 1.5px solid #999;
+      color: transparent;
+      user-select: none;
+    }
+
+    .blank-sm { min-width: 36px; }
+
+    .rule-banner {
+      background: #fff0f2;
+      border: 2px solid var(--accent);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .calc-formula {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .calc-formula .chip {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    .calc-formula .chip.sale { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .calc-formula .chip.cost { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+    .calc-formula .op { color: var(--muted); }
+
+    /* Checks */
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 28px 44px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 13px 12px;
+      background: #fafafa;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .check-box {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      margin-top: 2px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--main);
+    }
+
+    .check-box::before { content: "□"; }
+
+    .check-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .check-label {
+      font-weight: 700;
+      color: var(--main);
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .check-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Rules */
+    .rule-list {
+      list-style: none;
+      counter-reset: rule;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-list li {
+      counter-increment: rule;
+      background: #fafafa;
+      border-radius: 14px;
+      padding: 14px 14px 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--main);
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .rule-list li.risk-high { border-left-color: var(--accent); }
+    .rule-list li.risk-mid { border-left-color: var(--yellow); }
+
+    .rule-face {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: #fff;
+      border: 1.5px solid var(--border);
+    }
+
+    .rule-head {
+      font-weight: 700;
+      color: var(--main);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .rule-head::before {
+      content: counter(rule) ". ";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .risk-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .rule-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--main));
+      border-radius: 2px;
+    }
+
+    .timeline-step {
+      position: relative;
+      background: #fafafa;
+      border-radius: 14px;
+      padding: 16px 14px;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .phase-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .phase-label {
+      display: inline-block;
+      background: var(--main);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+
+    .phase-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--main);
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .phase-list li {
+      font-size: 0.88rem;
+      padding-left: 1.1em;
+      position: relative;
+    }
+
+    .phase-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Tools */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .tool-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .tool-card {
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border-radius: 14px;
+      padding: 16px 14px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      text-align: center;
+    }
+
+    .tool-card .face {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .tool-card h3 {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 4px;
+    }
+
+    .tool-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tool-desc {
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .tool-need { font-size: 0.84rem; font-weight: 700; }
+    .need-must { color: var(--accent); }
+    .need-rec { color: #c47a00; }
+    .need-opt { color: var(--muted); }
+
+    /* Final */
+    .final-list li {
+      grid-template-columns: 28px 1fr;
+      background: #fff;
+    }
+
+    .go-banner {
+      margin-top: 16px;
+      background: var(--green-bg);
+      border: 2px solid var(--green);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-align: center;
+      padding: 16px 14px;
+      border-radius: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--main);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .footer-mascot { font-size: 1.8rem; margin-bottom: 8px; }
+    .footer-message { font-size: 0.98rem; font-weight: 700; margin-bottom: 10px; line-height: 1.6; }
+    .footer-cta { font-size: 0.85rem; opacity: 0.9; margin-bottom: 14px; line-height: 1.6; }
+    .footer-copy { font-size: 11px; opacity: 0.55; }
+
+    /* Print */
+    @page {
+      size: A4 portrait;
+      margin: 16mm 12mm 18mm;
+      @top-center {
+        content: "国内物販 失敗回避チェックリスト ｜ たなしゅんの物販チャンネル LINE登録特典";
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 8pt;
+        color: #1a1a2e;
+      }
+      @bottom-center {
+        content: "自己発送で失敗ゼロのスタートを ｜ © 2025 たなしゅんの物販チャンネル ｜ " counter(page);
+        font-family: "Noto Sans JP", sans-serif;
+        font-size: 8pt;
+        color: #666;
+      }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .page { max-width: none; padding: 0; margin: 0; }
+      .site-header, .section, .flow-card, .site-footer {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .section { margin-bottom: 12px; padding: 14px 12px; }
+      .check-box { color: #000; font-size: 12pt; }
+      .check-box::before { content: "□"; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 9.5pt; }
+      .tool-grid { grid-template-columns: 1fr 1fr; }
+      .mistake-item, .timeline-step, .rule-list li, .check-list li, .tool-card {
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .page { padding: 14px 12px 36px; }
+      .site-header { padding: 26px 16px 20px; border-radius: 14px; }
+      .section { padding: 18px 14px; border-radius: 14px; }
+      .section-title { font-size: 1.02rem; }
+      .check-list li { grid-template-columns: 24px 36px 1fr; }
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <span class="deco d1">📦</span>
+      <span class="deco d2">🛡️</span>
+      <span class="deco d3">✅</span>
+      <div class="header-badge">🎁 LINE登録特典 ／ 国内・自己発送</div>
+      <h1>国内物販 失敗回避チェックリスト<br>完全版</h1>
+      <p class="subtitle">初心者が最初の3ヶ月で陥る落とし穴を全て潰す（自己発送専用）</p>
+      <p class="header-note">※この資料はたなしゅんの物販チャンネル LINE登録特典です</p>
+    </header>
+
+    <!-- Visual flow -->
+    <section class="flow-card">
+      <p class="flow-title">🗺️ 国内物販・自己発送の全体像</p>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="illust">🔍</span>
+          <div class="num">1</div>
+          <h3>リサーチ</h3>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">🛒</span>
+          <div class="num">2</div>
+          <h3>国内仕入れ</h3>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">🏷️</span>
+          <div class="num">3</div>
+          <h3>Amazon出品</h3>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">📦</span>
+          <div class="num">4</div>
+          <h3>梱包</h3>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">🚚</span>
+          <div class="num">5</div>
+          <h3>自己発送</h3>
+        </div>
+      </div>
+      <div class="self-ship-banner">
+        <div class="big">📦➡️🏠</div>
+        <div>
+          <strong>このチェックリストは「国内仕入れ × 自己発送」専用です（FBAは使いません）</strong>
+          <span>利益計算は「販売価格 − 仕入れ − Amazon手数料 − 送料 − 梱包資材」で行います。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="section">
+      <h2 class="section-title">🚨 出品前の致命的ミス TOP5</h2>
+      <div class="mistake-list">
+
+        <article class="mistake-item">
+          <div class="head">
+            <div class="icon-bubble">🔍</div>
+            <h3><span class="num">1</span>リサーチなしで出品する</h3>
+          </div>
+          <div class="contrast">
+            <div class="row-ng"><span>❌</span><span>売れそうな商品を感覚で出品する</span></div>
+            <div class="row-ok"><span>✅</span><span>月間販売個数・競合数・価格帯を必ず確認してから出品する</span></div>
+            <div class="row-tip"><span>💡</span><span><strong>具体策：</strong>Keepaなどで月間販売数の目安を確認し、競合出品者が少ない商品から始める</span></div>
+          </div>
+        </article>
+
+        <article class="mistake-item">
+          <div class="head">
+            <div class="icon-bubble">🧮</div>
+            <h3><span class="num">2</span>利益計算をせず出品する</h3>
+          </div>
+          <div class="contrast">
+            <div class="row-ng"><span>❌</span><span>仕入れ値と売値の差だけ見て「利益が出る」と判断する</span></div>
+            <div class="row-ok"><span>✅</span><span>Amazon手数料・自己発送送料・梱包資材・返品リスクを全て含めて計算する</span></div>
+            <div class="row-tip"><span>💡</span><span><strong>具体策：</strong>最低でも利益率15%以上を確保できる商品のみ出品する（FBA手数料は計算に入れない）</span></div>
+          </div>
+        </article>
+
+        <article class="mistake-item">
+          <div class="head">
+            <div class="icon-bubble">⛔</div>
+            <h3><span class="num">3</span>知的財産権・ブランド規制を確認しない</h3>
+          </div>
+          <div class="contrast">
+            <div class="row-ng"><span>❌</span><span>有名ブランド品やキャラクター商品を無断で出品する</span></div>
+            <div class="row-ok"><span>✅</span><span>出品前にブランド制限・出品規制・商標権を必ず確認する</span></div>
+            <div class="row-tip"><span>💡</span><span><strong>具体策：</strong>セラーセントラルの「出品許可申請」で出品可否を確認する習慣をつける</span></div>
+          </div>
+        </article>
+
+        <article class="mistake-item">
+          <div class="head">
+            <div class="icon-bubble">📦</div>
+            <h3><span class="num">4</span>1商品に全力投球する</h3>
+          </div>
+          <div class="contrast">
+            <div class="row-ng"><span>❌</span><span>「これは絶対売れる」と1商品に大量仕入れする</span></div>
+            <div class="row-ok"><span>✅</span><span>最初は少量多品種でテストし、売れ筋を見極めてから絞る</span></div>
+            <div class="row-tip"><span>💡</span><span><strong>具体策：</strong>最初の1ヶ月は1商品1〜3個に抑え、売れた商品だけ追加仕入れする</span></div>
+          </div>
+        </article>
+
+        <article class="mistake-item">
+          <div class="head">
+            <div class="icon-bubble">📜</div>
+            <h3><span class="num">5</span>Amazonの規約を読まない</h3>
+          </div>
+          <div class="contrast">
+            <div class="row-ng"><span>❌</span><span>規約を読まずに出品し、アカウント停止になる</span></div>
+            <div class="row-ok"><span>✅</span><span>出品者向けガイドラインとポリシーを最低1回は通読する</span></div>
+            <div class="row-tip"><span>💡</span><span><strong>具体策：</strong>「出品禁止商品」「パフォーマンス指標」「知的財産ポリシー」の3ページは必読</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section">
+      <h2 class="section-title">💰 利益計算チェックシート（自己発送）</h2>
+
+      <div class="calc-formula">
+        <span class="chip sale">💵 販売価格</span>
+        <span class="op">−</span>
+        <span class="chip cost">🛒 仕入れ</span>
+        <span class="op">−</span>
+        <span class="chip cost">🧾 手数料</span>
+        <span class="op">−</span>
+        <span class="chip cost">🚚 送料</span>
+        <span class="op">−</span>
+        <span class="chip cost">🎁 梱包</span>
+        <span class="op">＝</span>
+        <span class="chip sale">✨ 利益</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>チェック項目</th>
+              <th>金額・数値</th>
+              <th>メモ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>仕入れ原価（1個あたり）</td>
+              <td><span class="blank">　　</span>円</td>
+              <td>メルカリ・仕入れ先など</td>
+            </tr>
+            <tr>
+              <td>Amazon販売手数料（売価の<span class="blank blank-sm">　</span>%）</td>
+              <td><span class="blank">　　</span>円</td>
+              <td>カテゴリにより8〜15%</td>
+            </tr>
+            <tr>
+              <td>自己発送の送料</td>
+              <td><span class="blank">　　</span>円</td>
+              <td>ネコポス・ゆうパケット等</td>
+            </tr>
+            <tr>
+              <td>梱包資材費</td>
+              <td><span class="blank">　　</span>円</td>
+              <td>袋・緩衝材・テープなど</td>
+            </tr>
+            <tr>
+              <td>その他経費（ポイント等）</td>
+              <td><span class="blank">　　</span>円</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>販売予定価格</td>
+              <td><span class="blank">　　</span>円</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>粗利益（販売価格−上記合計）</td>
+              <td><span class="blank">　　</span>円</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>利益率（粗利÷販売価格×100）</td>
+              <td><span class="blank blank-sm">　</span>%</td>
+              <td>最低15%以上を目安</td>
+            </tr>
+            <tr>
+              <td>返品率を考慮した実質利益</td>
+              <td><span class="blank">　　</span>円</td>
+              <td>返品率3〜5%で試算</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rule-banner">⚠ この表で利益率15%を下回る商品は出品しない（FBA手数料は不要）</p>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section">
+      <h2 class="section-title">📦 仕入れ〜自己発送で失敗しない7つのチェック</h2>
+      <ul class="check-list">
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">⭐</div>
+          <div>
+            <div class="check-label">仕入れ先の評価・信頼性を確認したか</div>
+            <p class="check-note">メルカリなら評価・取引実績、店舗なら返品可否や対応速度を確認。怪しい出品は避ける。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">👀</div>
+          <div>
+            <div class="check-label">実物の状態を写真・説明で十分確認したか（必要なら現物確認）</div>
+            <p class="check-note">写真と説明の差が大きいと返品・低評価の原因に。傷・付属品・動作の有無を必ず見る。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">📷</div>
+          <div>
+            <div class="check-label">Amazonの商品ページ内容と実物に大きな差がないか確認したか</div>
+            <p class="check-note">カタログと違う状態で出品するとクレームにつながる。差がある場合は出品を見送る。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">🚚</div>
+          <div>
+            <div class="check-label">発送方法（ネコポス / ゆうパケット / 宅急便など）を決めたか</div>
+            <p class="check-note">サイズ・重さに合った手段を選ぶ。自己発送は送料が利益を食いやすいので事前に測る。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">🗓️</div>
+          <div>
+            <div class="check-label">出荷・お届け日数を正確に設定しているか</div>
+            <p class="check-note">実態より短い設定は出荷遅延率を悪化させる。余裕のある日数設定が鉄則。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">🎁</div>
+          <div>
+            <div class="check-label">梱包の品質をAmazonの要件に合わせているか</div>
+            <p class="check-note">破損・開封トラブルはアカウント指標に直結。緩衝材と外装の強度を確保する。</p>
+          </div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-ico">📍</div>
+          <div>
+            <div class="check-label">追跡番号が取得できる配送方法を選んでいるか</div>
+            <p class="check-note">追跡なし配送はトラブル時に不利。必ず追跡可能な方法で発送する。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="section">
+      <h2 class="section-title">⚠️ アカウント停止を防ぐ5つの鉄則</h2>
+      <ol class="rule-list">
+        <li class="risk-high">
+          <div class="rule-face">📉</div>
+          <div>
+            <div class="rule-head"><span class="risk-tag">🔴【危険度:最高】</span>注文不良率を1%未満に維持する</div>
+            <p class="rule-note">A-to-Z保証申請・チャージバック・注文キャンセルの合計が1%を超えると停止リスク</p>
+          </div>
+        </li>
+        <li class="risk-high">
+          <div class="rule-face">⏰</div>
+          <div>
+            <div class="rule-head"><span class="risk-tag">🔴【危険度:最高】</span>出荷遅延率を4%未満に維持する</div>
+            <p class="rule-note">自己発送は特に注意。約束した出荷日に発送できないとペナルティ。在庫確認と発送ルーチンを固定する</p>
+          </div>
+        </li>
+        <li class="risk-high">
+          <div class="rule-face">🚫</div>
+          <div>
+            <div class="rule-head"><span class="risk-tag">🔴【危険度:最高】</span>知的財産権侵害の申し立てをゼロにする</div>
+            <p class="rule-note">1件でもあれば即審査対象。ブランド品・キャラクター商品は安易に出品しない</p>
+          </div>
+        </li>
+        <li class="risk-mid">
+          <div class="rule-face">📍</div>
+          <div>
+            <div class="rule-head"><span class="risk-tag">🟡【危険度:高】</span>追跡番号の有効アップロード率を95%以上にする</div>
+            <p class="rule-note">追跡番号なしは顧客トラブルの温床。発送後すぐに番号を登録する</p>
+          </div>
+        </li>
+        <li class="risk-mid">
+          <div class="rule-face">💬</div>
+          <div>
+            <div class="rule-head"><span class="risk-tag">🟡【危険度:高】</span>カスタマーメッセージに24時間以内に返信する</div>
+            <p class="rule-note">返信が遅いと満足度が下がり、A-to-Z申請につながりやすい</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="section">
+      <h2 class="section-title">📅 最初の90日間ロードマップ（自己発送）</h2>
+      <div class="timeline">
+
+        <div class="timeline-step">
+          <div class="phase-top">
+            <div class="phase-icon">🛠️</div>
+            <div>
+              <span class="phase-label">Day 1〜7</span>
+              <h3 class="phase-title">準備フェーズ</h3>
+            </div>
+          </div>
+          <ul class="phase-list">
+            <li>Amazonセラーアカウント開設</li>
+            <li>必要ツール導入（Keepa等）</li>
+            <li>仕入れ先候補をリストアップ（メルカリ等）</li>
+            <li>Amazon出品規約を通読する</li>
+            <li>利益計算テンプレートを作成する（送料・梱包込み）</li>
+            <li>梱包資材と発送手段を決める</li>
+          </ul>
+        </div>
+
+        <div class="timeline-step">
+          <div class="phase-top">
+            <div class="phase-icon">🧪</div>
+            <div>
+              <span class="phase-label">Day 8〜30</span>
+              <h3 class="phase-title">テスト出品フェーズ</h3>
+            </div>
+          </div>
+          <ul class="phase-list">
+            <li>リサーチした商品を少量テスト仕入れ</li>
+            <li>1商品あたり1〜3個で出品</li>
+            <li>状態確認・写真撮影の型を作る</li>
+            <li>価格調整の感覚をつかむ</li>
+            <li>最初の注文で梱包〜発送の流れを完走する</li>
+          </ul>
+        </div>
+
+        <div class="timeline-step">
+          <div class="phase-top">
+            <div class="phase-icon">📊</div>
+            <div>
+              <span class="phase-label">Day 31〜60</span>
+              <h3 class="phase-title">改善フェーズ</h3>
+            </div>
+          </div>
+          <ul class="phase-list">
+            <li>売れた商品・売れなかった商品を分析する</li>
+            <li>売れ筋のバリエーションを追加する</li>
+            <li>売れない商品は損切りして取り下げる</li>
+            <li>発送ミス・遅延がないか振り返る</li>
+            <li>利益率の実績値を記録する</li>
+          </ul>
+        </div>
+
+        <div class="timeline-step">
+          <div class="phase-top">
+            <div class="phase-icon">🚀</div>
+            <div>
+              <span class="phase-label">Day 61〜90</span>
+              <h3 class="phase-title">拡大フェーズ</h3>
+            </div>
+          </div>
+          <ul class="phase-list">
+            <li>利益が出ているジャンルを深掘りする</li>
+            <li>出品数を段階的に拡大する</li>
+            <li>梱包・発送の作業を型化・時短する</li>
+            <li>月次の収支レポートを作成する</li>
+            <li>次の3ヶ月の目標を設定する</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="section">
+      <h2 class="section-title">🔧 おすすめツール一覧（自己発送向け）</h2>
+      <div class="tool-grid">
+
+        <article class="tool-card">
+          <span class="face">📈</span>
+          <h3>1. Keepa</h3>
+          <p class="tool-meta">価格推移・売れ行き確認 ／ 無料・有料あり</p>
+          <p class="tool-desc"><strong>何に使うか：</strong>価格推移や販売頻度を見て、勝てる商品か判断する。</p>
+          <p class="tool-need need-must">初心者に必要か：◎ 必須</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="face">🔎</span>
+          <h3>2. セラースプライト</h3>
+          <p class="tool-meta">市場分析・キーワード調査 ／ 有料</p>
+          <p class="tool-desc"><strong>何に使うか：</strong>市場規模・競合・キーワードを分析し、仕入れ判断を加速する。</p>
+          <p class="tool-need need-rec">初心者に必要か：○ 推奨</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="face">📊</span>
+          <h3>3. Google スプレッドシート</h3>
+          <p class="tool-meta">在庫・利益・発送管理 ／ 無料</p>
+          <p class="tool-desc"><strong>何に使うか：</strong>売上・仕入れ・送料・利益を一覧管理。自己発送の数字管理の中心。</p>
+          <p class="tool-need need-must">初心者に必要か：◎ 必須</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="face">🚚</span>
+          <h3>4. 発送サービス（ヤマト・日本郵便等）</h3>
+          <p class="tool-meta">自己発送 ／ 従量課金</p>
+          <p class="tool-desc"><strong>何に使うか：</strong>ネコポス・ゆうパケット等で追跡付き発送。送料表を手元に置く。</p>
+          <p class="tool-need need-must">初心者に必要か：◎ 必須</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="face">🏷️</span>
+          <h3>5. プライスター</h3>
+          <p class="tool-meta">価格改定自動化 ／ 有料</p>
+          <p class="tool-desc"><strong>何に使うか：</strong>価格改定を自動化し、競合との価格競争を効率よく回す。</p>
+          <p class="tool-need need-opt">初心者に必要か：△ 余裕があれば</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="section">
+      <h2 class="section-title">✅ 出品前の最終チェックリスト（まとめ）</h2>
+      <ul class="check-list final-list">
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">月間販売数・競合数を確認した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">利益率15%以上を確保できる計算結果が出た（送料・梱包込み）</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">知的財産権・ブランド規制に問題がないことを確認した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">仕入れ先の信頼性・商品状態を確認した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">自己発送の送料を実測（または正確に見積もった）</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">追跡番号付きの配送方法を選定した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">出荷日数を正確に設定した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">梱包資材と梱包手順を用意した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">Amazonの出品規約を読み、出品禁止商品でないことを確認した</div>
+        </li>
+        <li>
+          <span class="check-box" aria-hidden="true"></span>
+          <div class="check-label">利益計算シートに全項目を記入し保存した</div>
+        </li>
+      </ul>
+      <p class="go-banner">→ 全てにチェックが入ったら出品GO！（自己発送スタート）</p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-mascot">🛡️📦✅</div>
+      <p class="footer-message">このチェックリストを活用して、失敗ゼロの国内物販スタートを切りましょう！</p>
+      <p class="footer-cta">さらに詳しいノウハウはたなしゅんの物販チャンネルで毎週配信中 → チャンネル登録はこちら</p>
+      <p class="footer-copy">© 2025 たなしゅんの物販チャンネル All Rights Reserved.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

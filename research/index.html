@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ニッチ商品リサーチシート｜たなしゅんの物販チャンネル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #0f172a;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --positive: #10b981;
+      --positive-soft: #d1fae5;
+      --warning: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(ellipse at 10% 0%, #fef3c7 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 10%, #e0f2fe 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 14px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 35%, #b45309 72%, #f59e0b 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header .deco {
+      position: absolute;
+      font-size: 3.2rem;
+      opacity: 0.14;
+      pointer-events: none;
+      animation: floaty 4s ease-in-out infinite;
+    }
+    .site-header .deco.d1 { right: 8%; top: 18%; }
+    .site-header .deco.d2 { right: 22%; bottom: 12%; font-size: 2.4rem; animation-delay: 0.8s; }
+    .site-header .deco.d3 { right: 36%; top: 10%; font-size: 2rem; animation-delay: 1.4s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.28);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.4rem, 3.6vw, 2rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .site-header .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .header-note { font-size: 11px; opacity: 0.72; }
+
+    .header-date {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .header-date .emoji { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+
+    /* Flow diagram */
+    .flow-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .flow-title {
+      text-align: center;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      flex: 1 1 140px;
+      max-width: 200px;
+      background: linear-gradient(180deg, #fffbeb, #fff);
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-step .illust {
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .flow-step .num {
+      display: inline-block;
+      background: var(--accent);
+      color: #1c1917;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step h3 {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 4px;
+    }
+
+    .flow-step p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 1.6rem;
+      color: var(--accent);
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 700px) {
+      .flow-arrow { transform: rotate(90deg); width: 100%; justify-content: center; }
+      .flow-step { max-width: none; }
+    }
+
+    .self-ship-banner {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, #ecfdf5, #f0fdf4);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .self-ship-banner .big { font-size: 2rem; }
+    .self-ship-banner strong { color: #047857; display: block; margin-bottom: 2px; }
+    .self-ship-banner span { font-size: 0.8rem; color: #065f46; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      background: var(--main);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: -4px -2px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details.panel {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    details.panel > summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--main);
+      list-style: none;
+      background: linear-gradient(90deg, var(--accent-soft), #fff);
+    }
+
+    details.panel[open] > summary { border-bottom: 1px solid var(--border); }
+    details.panel > summary::-webkit-details-marker { display: none; }
+    details.panel > summary::after {
+      content: "＋";
+      float: right;
+      color: var(--accent);
+      font-weight: 900;
+    }
+    details.panel[open] > summary::after { content: "−"; }
+
+    .panel-body { padding: 18px 16px; }
+
+    .sub-heading {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Condition cards with larger illustrations */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 700px) {
+      .cond-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .cond-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .cond-card {
+      background: linear-gradient(180deg, #fff 0%, #fffbeb 100%);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 16px 12px 14px;
+      text-align: center;
+      transition: transform 0.15s;
+    }
+
+    .cond-card:hover { transform: translateY(-3px); }
+
+    .cond-card .illust-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      box-shadow: 0 4px 0 #f59e0b;
+    }
+
+    .cond-card h4 {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .cond-card p {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .cond-card .example {
+      font-size: 0.7rem;
+      color: #92400e;
+      background: #fff;
+      border: 1px dashed #fbbf24;
+      border-radius: 8px;
+      padding: 7px 8px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Genre grid with icons */
+    .genre-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 700px) {
+      .genre-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .genre-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .genre-item:hover,
+    .genre-item:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .genre-item .g-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff7ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .genre-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Score legend visual */
+    .score-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 800px) {
+      .score-legend { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .score-chip {
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1.5px solid transparent;
+    }
+
+    .score-chip .face { font-size: 1.5rem; display: block; margin-bottom: 2px; }
+    .score-chip .rank { font-weight: 900; font-size: 0.82rem; }
+    .score-chip .pts { font-size: 0.68rem; opacity: 0.85; }
+
+    .score-chip.s { background: linear-gradient(135deg, #fde68a, #fbbf24); border-color: #d97706; color: #78350f; }
+    .score-chip.a { background: #d1fae5; border-color: #34d399; color: #065f46; }
+    .score-chip.b { background: #fef9c3; border-color: #facc15; color: #854d0e; }
+    .score-chip.c { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+    .score-chip.d { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+
+    /* Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .settings-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .setting-item {
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .setting-item .illust {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .setting-item label {
+      display: block;
+      font-weight: 700;
+      color: var(--main);
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .setting-item input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--main);
+      background: #fff;
+      text-align: center;
+    }
+
+    .setting-item input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .setting-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--main); color: #fff; }
+    .btn-accent { background: var(--accent); color: #1c1917; }
+    .btn-outline { background: #fff; color: var(--main); border: 1.5px solid var(--border); }
+    .btn-danger { background: #fff; color: var(--warning); border: 1.5px solid #fecaca; }
+    .btn-toggle { background: #fff; color: var(--main); border: 1.5px solid var(--border); }
+    .btn-toggle.active {
+      background: var(--accent);
+      color: #1c1917;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-del {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+
+    .btn-del:hover:not(:disabled) {
+      color: var(--warning);
+      border-color: var(--warning);
+      background: #fef2f2;
+    }
+
+    .btn-del:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 70vh;
+    }
+
+    table.research-table {
+      width: 100%;
+      min-width: 1680px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+    }
+
+    .research-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--main);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      padding: 11px 6px;
+      white-space: nowrap;
+    }
+
+    .research-table tbody td {
+      padding: 7px 5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      text-align: center;
+      background: #fff;
+    }
+
+    .research-table tbody tr:nth-child(even) td { background: #f8fafc; }
+    .research-table tbody tr.rank-s td { background: #fffbeb !important; }
+    .research-table tbody tr.rank-a td { background: #ecfdf5 !important; }
+    .research-table tbody tr.rank-s td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+    .research-table tbody tr.rank-a td:first-child { box-shadow: inset 4px 0 0 var(--positive); }
+    .research-table tbody tr.hidden-row { display: none; }
+
+    .research-table input[type="text"],
+    .research-table input[type="number"],
+    .research-table select {
+      width: 100%;
+      min-width: 68px;
+      padding: 6px 7px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .research-table input.name-input,
+    .research-table input.memo-input { text-align: left; min-width: 130px; }
+    .research-table input[type="number"] { text-align: right; }
+    .research-table select { text-align: left; min-width: 110px; cursor: pointer; }
+
+    .research-table input:focus,
+    .research-table select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+    }
+
+    .col-no { width: 36px; font-weight: 700; color: var(--muted); }
+    .auto-cell { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .score-detail {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: normal;
+      line-height: 1.35;
+      max-width: 160px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .judge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .judge-s {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      color: #78350f;
+      font-weight: 900;
+    }
+    .judge-a { background: var(--positive-soft); color: #047857; }
+    .judge-b { background: #fef9c3; color: #a16207; }
+    .judge-c { background: #ffedd5; color: #c2410c; }
+    .judge-d { background: #fee2e2; color: #b91c1c; }
+    .judge-empty { color: var(--muted); font-weight: 500; background: transparent; }
+
+    .text-pos { color: var(--positive) !important; }
+    .text-neg { color: var(--warning) !important; }
+    .text-gold { color: #b45309 !important; }
+
+    /* Summary with illustrations */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .summary-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .summary-card {
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      min-height: 120px;
+      text-align: center;
+      border-top: 3px solid var(--accent);
+    }
+
+    .summary-card .face {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .summary-card .label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-card .value {
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      font-weight: 900;
+      color: var(--main);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    /* Steps visual */
+    .steps { display: flex; flex-direction: column; gap: 12px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .step .bubble {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .step .bubble small {
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-top: 2px;
+    }
+
+    .step h4 {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 4px;
+    }
+
+    .step p { font-size: 0.84rem; color: var(--muted); }
+
+    .tips-box {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .tips-box .mascot {
+      font-size: 2.6rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .tips-box h4 {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .tips-box ul {
+      padding-left: 1.2em;
+      color: #78350f;
+      font-size: 0.84rem;
+    }
+
+    .tips-box li { margin-bottom: 4px; }
+
+    /* Arbitrage visual */
+    .arb-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0 6px;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .arb-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      border: 2px solid var(--border);
+      min-width: 120px;
+    }
+
+    .arb-box.mercari { border-color: #f87171; background: #fef2f2; }
+    .arb-box.amazon { border-color: #34d399; background: #ecfdf5; }
+    .arb-box .ico { font-size: 1.8rem; display: block; }
+    .arb-box .ttl { font-size: 0.75rem; font-weight: 800; margin: 4px 0; }
+    .arb-box .prc { font-size: 0.95rem; font-weight: 900; }
+    .arb-box.mercari .prc { color: #b91c1c; }
+    .arb-box.amazon .prc { color: #047857; }
+    .arb-mid { text-align: center; font-weight: 900; color: var(--accent); font-size: 0.85rem; }
+    .arb-mid .arrow { font-size: 1.6rem; display: block; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .site-footer {
+      background: var(--main);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .site-footer .mascot { font-size: 2rem; margin-bottom: 8px; }
+    .site-footer .msg { font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
+    .site-footer .cta { font-size: 0.85rem; opacity: 0.9; margin-bottom: 12px; }
+    .site-footer .copy { font-size: 11px; opacity: 0.55; }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: var(--main);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast.show { animation: toastFade 2s ease forwards; }
+
+    @keyframes toastFade {
+      0% { opacity: 0; transform: translateY(-8px); }
+      12% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 10pt; }
+      .page { max-width: none; padding: 0; }
+      .no-print { display: none !important; }
+      .site-header { border-radius: 0; margin-bottom: 12px; }
+      .card, .flow-card { box-shadow: none; break-inside: avoid; }
+      .table-wrap { max-height: none; overflow: visible; }
+      table.research-table { min-width: 0; font-size: 7.5pt; }
+      .research-table input,
+      .research-table select {
+        border: none; background: transparent; padding: 1px; appearance: none;
+      }
+      .summary-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 639px) {
+      .page { padding: 12px 10px 36px; }
+      .site-header { padding: 22px 16px 18px; }
+      .card { padding: 16px 12px; }
+      .actions .btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
+      .step { grid-template-columns: 52px 1fr; }
+      .step .bubble { width: 52px; height: 52px; font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <span class="deco d1">💎</span>
+      <span class="deco d2">📦</span>
+      <span class="deco d3">🔍</span>
+      <div class="header-top">
+        <div>
+          <div class="header-badge">🎁 LINE登録特典 ／ 自己発送・お宝発掘</div>
+          <h1>🔍 ニッチ商品リサーチシート</h1>
+          <p class="subtitle">メルカリ仕入れ → Amazon自己発送販売｜利益商品を自動判定</p>
+          <p class="header-note">※たなしゅんの物販チャンネル LINE登録特典</p>
+        </div>
+        <div class="header-date">
+          <span class="emoji">📅</span>
+          <span id="headerDate">----/--/--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Visual flow -->
+    <section class="flow-card no-print">
+      <p class="flow-title">🗺️ このシートでやること（全体の流れ）</p>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="illust">🧭</span>
+          <div class="num">STEP 1</div>
+          <h3>ジャンル選び</h3>
+          <p>ニッチな趣味ジャンルを1つ決める</p>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">📱</span>
+          <div class="num">STEP 2</div>
+          <h3>メルカリ発掘</h3>
+          <p>SOLDを見て安く買えるお宝を探す</p>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">🛒</span>
+          <div class="num">STEP 3</div>
+          <h3>Amazon照合</h3>
+          <p>売値と出品者数をチェック</p>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">📝</span>
+          <div class="num">STEP 4</div>
+          <h3>シート判定</h3>
+          <p>入力するとS〜Dが自動表示</p>
+        </div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">
+          <span class="illust">🚚</span>
+          <div class="num">STEP 5</div>
+          <h3>自己発送</h3>
+          <p>仕入れて自分で梱包・発送</p>
+        </div>
+      </div>
+
+      <div class="arb-visual">
+        <div class="arb-box mercari">
+          <span class="ico">🏷️</span>
+          <div class="ttl">メルカリで安く買う</div>
+          <div class="prc">例: ¥2,000</div>
+        </div>
+        <div class="arb-mid">
+          <span class="arrow">➜</span>
+          価格差が利益
+        </div>
+        <div class="arb-box amazon">
+          <span class="ico">💰</span>
+          <div class="ttl">Amazonで高く売る</div>
+          <div class="prc">例: ¥6,000</div>
+        </div>
+        <div class="arb-mid">
+          <span class="arrow">➜</span>
+          自分で発送
+        </div>
+        <div class="arb-box" style="border-color:#f59e0b;background:#fffbeb;">
+          <span class="ico">📦</span>
+          <div class="ttl">自己発送</div>
+          <div class="prc" style="color:#b45309;">FBAなし</div>
+        </div>
+      </div>
+
+      <div class="self-ship-banner">
+        <div class="big">📦➡️🏠</div>
+        <div>
+          <strong>このシートは「自己発送」専用です（FBAは使いません）</strong>
+          <span>想定利益は「価格差 − Amazon販売手数料 − 自己発送送料 − 梱包資材費」で計算します。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="card no-print" id="guideSection">
+      <details class="panel" open>
+        <summary>📖 まずはここを読む（クリックで開く）｜お宝の見極め方</summary>
+        <div class="panel-body">
+          <h3 class="sub-heading">💎 「利益が出るニッチ商品」の5つの条件</h3>
+          <div class="cond-grid">
+            <article class="cond-card">
+              <div class="illust-wrap">🎯</div>
+              <h4>熱狂的なファン・コレクターがいる</h4>
+              <p>趣味嗜好品は「欲しい人には値段以上の価値がある」。マニアがいるジャンルを狙う</p>
+              <div class="example">例: レトロゲーム、ヴィンテージカメラ、限定フィギュア、廃盤レコード、鉄道グッズ</div>
+            </article>
+            <article class="cond-card">
+              <div class="illust-wrap">📦</div>
+              <h4>メルカリでは価値を知らずに安く出品されている</h4>
+              <p>不用品処分として安く出ているのに、専門市場では高値がつく。価格差が生まれる</p>
+              <div class="example">例: 遺品整理、引越し処分、実家の片付け、「よく分からない古いもの」</div>
+            </article>
+            <article class="cond-card">
+              <div class="illust-wrap">🔎</div>
+              <h4>Amazonで相場が高い</h4>
+              <p>メルカリ成約価格とAmazon販売価格に十分な差がある。理想は2倍以上</p>
+              <div class="example">例: メルカリ2,000円 → Amazon6,000円以上</div>
+            </article>
+            <article class="cond-card">
+              <div class="illust-wrap">🪶</div>
+              <h4>小さい・軽い・壊れにくい</h4>
+              <p>自己発送でも送料を抑えやすい。初心者は大型・重量物・精密機器を避ける</p>
+              <div class="example">例: カード、小型フィギュア、書籍、ワッペン、ピンバッジ</div>
+            </article>
+            <article class="cond-card">
+              <div class="illust-wrap">🔄</div>
+              <h4>継続的に仕入れられる</h4>
+              <p>1回限りではなく、同じジャンルで繰り返せる。詳しくなるほど目利きが上がる</p>
+              <div class="example">例: 特定ブランドの廃盤、特定年代、季節イベントグッズ</div>
+            </article>
+          </div>
+
+          <h3 class="sub-heading">🗂️ 狙い目ジャンル15選（気になるものにチェック）</h3>
+          <div class="genre-grid" id="genreChecklist"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Settings -->
+    <section class="card no-print" id="settingsPanel">
+      <div class="section-head">
+        <h2>⚙️ 共通設定（自己発送用）</h2>
+      </div>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <span class="illust">🧾</span>
+          <label for="feeRate">Amazon販売手数料率（%）</label>
+          <input type="number" id="feeRate" min="0" max="100" step="0.1" value="15">
+          <p class="setting-hint">カテゴリにより8〜15%。不明な場合は15%でOK</p>
+        </div>
+        <div class="setting-item">
+          <span class="illust">🚚</span>
+          <label for="shippingCost">自己発送の送料（円）</label>
+          <input type="number" id="shippingCost" min="0" step="1" value="400">
+          <p class="setting-hint">ネコポス・ゆうパケット等、お客様へ送る送料の目安</p>
+        </div>
+        <div class="setting-item">
+          <span class="illust">🎁</span>
+          <label for="packCost">梱包資材費（円）</label>
+          <input type="number" id="packCost" min="0" step="1" value="50">
+          <p class="setting-hint">袋・緩衝材・テープなど1件あたりの目安。FBA手数料は使いません</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Score legend -->
+    <section class="card no-print">
+      <div class="section-title">🏆 総合判定の見方</div>
+      <div class="score-legend">
+        <div class="score-chip s">
+          <span class="face">🏆</span>
+          <div class="rank">S: 即仕入れ</div>
+          <div class="pts">10点以上</div>
+        </div>
+        <div class="score-chip a">
+          <span class="face">🟢</span>
+          <div class="rank">A: 有望</div>
+          <div class="pts">7〜9点</div>
+        </div>
+        <div class="score-chip b">
+          <span class="face">🟡</span>
+          <div class="rank">B: 検討</div>
+          <div class="pts">5〜6点</div>
+        </div>
+        <div class="score-chip c">
+          <span class="face">🟠</span>
+          <div class="rank">C: 微妙</div>
+          <div class="pts">3〜4点</div>
+        </div>
+        <div class="score-chip d">
+          <span class="face">🔴</span>
+          <div class="rank">D: 見送り</div>
+          <div class="pts">2点以下</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);text-align:center;">
+        採点＝需要スコア＋価格差倍率＋利益率＋Amazon出品者数＋ニッチ度（最大13点）
+      </p>
+    </section>
+
+    <!-- Table -->
+    <section class="card">
+      <div class="section-head">
+        <h2>📋 商品リサーチ入力テーブル</h2>
+        <button type="button" class="btn btn-accent no-print" id="btnAddRow">＋ 行を追加</button>
+      </div>
+      <div class="table-wrap">
+        <table class="research-table" id="researchTable">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>商品名</th>
+              <th>ジャンル</th>
+              <th>メルカリ成約価格(円)</th>
+              <th>メルカリ出品数</th>
+              <th>メルカリSOLD数</th>
+              <th>需要スコア</th>
+              <th>Amazon販売価格(円)</th>
+              <th>Amazon出品者数</th>
+              <th>価格差(円)</th>
+              <th>価格差倍率</th>
+              <th>想定利益(円)</th>
+              <th>想定利益率(%)</th>
+              <th>コンディション</th>
+              <th>ニッチ度</th>
+              <th>メモ</th>
+              <th>総合判定</th>
+              <th class="no-print">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="card">
+      <div class="section-head">
+        <h2>📊 リサーチサマリー</h2>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="face">📝</span>
+          <div class="label">リサーチ済み商品数</div>
+          <div class="value" id="sumResearched">0</div>
+        </div>
+        <div class="summary-card">
+          <span class="face">🏆</span>
+          <div class="label">S判定の商品数</div>
+          <div class="value" id="sumS">まだありません。リサーチを続けましょう!</div>
+        </div>
+        <div class="summary-card">
+          <span class="face">🟢</span>
+          <div class="label">A判定以上の商品数</div>
+          <div class="value" id="sumSA">0</div>
+        </div>
+        <div class="summary-card">
+          <span class="face">💰</span>
+          <div class="label">S・A判定の平均想定利益</div>
+          <div class="value" id="sumAvgProfit">¥0</div>
+        </div>
+        <div class="summary-card">
+          <span class="face">📈</span>
+          <div class="label">最高利益商品</div>
+          <div class="value" id="bestProfit" style="font-size:1.05rem;">—</div>
+        </div>
+        <div class="summary-card">
+          <span class="face">🔥</span>
+          <div class="label">最高需要スコア商品</div>
+          <div class="value" id="bestDemand" style="font-size:1.05rem;">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="card no-print" id="stepsSection">
+      <details class="panel">
+        <summary>📖 リサーチのやり方ステップガイド（クリックで開く）</summary>
+        <div class="panel-body">
+          <div class="steps">
+            <div class="step">
+              <div class="bubble">🧭<small>1</small></div>
+              <div>
+                <h4>ジャンルを1つ選ぶ</h4>
+                <p>上の「狙い目ジャンル15選」から興味のあるジャンルを1つ選びます。最初は自分が少しでも知識があるジャンルが有利です。1ジャンルに集中することが重要です。</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">📱<small>2</small></div>
+              <div>
+                <h4>メルカリで「SOLD」を検索する</h4>
+                <p>メルカリアプリでキーワード検索し、「販売状況」→「売り切れ」にフィルタリング。実際に売れた商品と成約価格が分かります。</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">👀<small>3</small></div>
+              <div>
+                <h4>売れている価格帯をチェックする</h4>
+                <p>SOLD商品の価格を5〜10個見て相場感を掴みます。出品数とSOLD数を比較し、SOLDが出品より多いならチャンスです。</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">🛒<small>4</small></div>
+              <div>
+                <h4>Amazonで同じ商品を検索する</h4>
+                <p>販売価格と出品者数を確認。メルカリ価格の2倍以上なら有望。出品者3人以下ならさらに狙い目です。</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">📝<small>5</small></div>
+              <div>
+                <h4>このシートに入力して判定を確認する</h4>
+                <p>情報を入力すると総合判定が自動表示されます。S・A判定が見つかるまでStep 2〜4を繰り返します。</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="bubble">📦<small>6</small></div>
+              <div>
+                <h4>S・A判定の商品を仕入れて自己発送する</h4>
+                <p>メルカリでテスト仕入れ（最初は1個ずつ）。状態確認後、Amazonに出品し、注文が来たら自分で梱包・発送します。</p>
+              </div>
+            </div>
+          </div>
+          <div class="tips-box">
+            <div class="mascot">🦊</div>
+            <div>
+              <h4>💡 上級者Tips</h4>
+              <ul>
+                <li>同じジャンルを2〜3週間続けると「目利き力」が急激に上がります</li>
+                <li>メルカリの「保存した検索条件」で新着通知を設定すると効率的です</li>
+                <li>高利益商品が見つかったら、関連商品・同シリーズも必ずチェック</li>
+                <li>自己発送は送料と梱包を軽く見積もらず、実測で更新しましょう</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Actions -->
+    <section class="card no-print">
+      <div class="section-head">
+        <h2>🛠️ 便利機能</h2>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btnCsv">📋 CSVダウンロード</button>
+        <button type="button" class="btn btn-outline" id="btnPrint">🖨️ 印刷する</button>
+        <button type="button" class="btn btn-danger" id="btnClear">🗑️ 全データクリア</button>
+        <button type="button" class="btn btn-accent" id="btnSave">💾 データ保存</button>
+        <button type="button" class="btn btn-outline" id="btnLoad">📂 データ読み込み</button>
+        <button type="button" class="btn btn-toggle" id="btnFilterSA" aria-pressed="false">🔽 S・A判定のみ表示</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="mascot">💎🔍📦</div>
+      <p class="msg">リサーチを重ねるほど、利益商品を見つける目が養われます。まずは50商品リサーチを目標に!</p>
+      <p class="cta">さらに詳しいリサーチ手法はたなしゅんの物販チャンネルで配信中</p>
+      <p class="copy">© 2025 たなしゅんの物販チャンネル All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "niche_research_sheet_selfship_v1";
+      var INITIAL_ROWS = 5;
+      var filterSAOnly = false;
+
+      var GENRE_DATA = [
+        { name: "レトロゲーム（ファミコン・スーファミ・ゲームボーイ等）", icon: "🎮" },
+        { name: "ヴィンテージカメラ・レンズ", icon: "📷" },
+        { name: "廃盤プラモデル・模型", icon: "🛩️" },
+        { name: "限定版フィギュア・トレーディングカード", icon: "🃏" },
+        { name: "レコード・カセットテープ（特定アーティスト）", icon: "💿" },
+        { name: "アンティーク工具・計測器", icon: "🔧" },
+        { name: "ヴィンテージアウトドア用品（ランタン・ナイフ等）", icon: "⛺️" },
+        { name: "ミリタリーグッズ（ワッペン・徽章・装備品）", icon: "🪖" },
+        { name: "鉄道グッズ（方向幕・サボ・切符等）", icon: "🚃" },
+        { name: "和食器・茶道具（作家物）", icon: "🍵" },
+        { name: "ヴィンテージ腕時計（部品含む）", icon: "⌚️" },
+        { name: "旧車パーツ・バイクパーツ", icon: "🏍️" },
+        { name: "ブランド廃盤コスメ・香水", icon: "💄" },
+        { name: "昭和レトロ雑貨（ホーロー看板・ブリキ玩具等）", icon: "🪧" },
+        { name: "楽器パーツ・エフェクター（廃盤品）", icon: "🎸" },
+        { name: "その他", icon: "✨" }
+      ];
+
+      var GENRES = GENRE_DATA.map(function (g) { return g.name; });
+
+      var CONDITIONS = ["新品", "未使用に近い", "目立った傷なし", "やや傷あり", "ジャンク"];
+      var NICHE_OPTIONS = [
+        { value: "super", label: "★★★ 超ニッチ" },
+        { value: "niche", label: "★★ ニッチ" },
+        { value: "general", label: "★ やや一般的" }
+      ];
+
+      var tableBody = document.getElementById("tableBody");
+      var feeRateInput = document.getElementById("feeRate");
+      var shippingInput = document.getElementById("shippingCost");
+      var packInput = document.getElementById("packCost");
+      var toastEl = document.getElementById("toast");
+      var filterBtn = document.getElementById("btnFilterSA");
+
+      function formatHeaderDate() {
+        var d = new Date();
+        var week = ["日", "月", "火", "水", "木", "金", "土"];
+        document.getElementById("headerDate").textContent =
+          d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + week[d.getDay()] + "）";
+      }
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function toNum(val) {
+        if (val === "" || val == null) return 0;
+        var n = Number(val);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function formatYen(n) {
+        return "¥" + Math.round(n).toLocaleString("ja-JP");
+      }
+
+      function formatNum(n, digits) {
+        return Number(n).toLocaleString("ja-JP", {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        });
+      }
+
+      function escapeAttr(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      }
+
+      function sanitizeNumberInput(input) {
+        var v = input.value;
+        if (v === "") return;
+        if (!/^\d*\.?\d*$/.test(v)) {
+          input.value = v.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+        }
+        if (toNum(input.value) < 0) input.value = "0";
+      }
+
+      function buildGenreChecklist() {
+        var wrap = document.getElementById("genreChecklist");
+        var html = "";
+        GENRE_DATA.forEach(function (g, i) {
+          if (g.name === "その他") return;
+          html +=
+            '<label class="genre-item">' +
+            '<input type="checkbox" data-genre-check="' + i + '">' +
+            '<span class="g-icon">' + g.icon + "</span>" +
+            "<span>" + g.name + "</span>" +
+            "</label>";
+        });
+        wrap.innerHTML = html;
+      }
+
+      function optionsHtml(list, selected) {
+        return list.map(function (item) {
+          var value = typeof item === "string" ? item : item.value;
+          var label = typeof item === "string" ? item : item.label;
+          return '<option value="' + escapeAttr(value) + '"' + (value === selected ? " selected" : "") + ">" + escapeAttr(label) + "</option>";
+        }).join("");
+      }
+
+      function createRow(data) {
+        data = data || {};
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td class="col-no"></td>' +
+          '<td><input type="text" class="name-input" placeholder="例:ファミコン ドラクエ4 箱説付き" value="' + escapeAttr(data.name || "") + '"></td>' +
+          '<td><select class="genre-select"><option value="">選択</option>' + optionsHtml(GENRES, data.genre || "") + "</select></td>" +
+          '<td><input type="number" class="mercari-price" min="0" step="1" placeholder="例:1500" value="' + escapeAttr(data.mercariPrice || "") + '"></td>' +
+          '<td><input type="number" class="mercari-listed" min="0" step="1" placeholder="例:8" value="' + escapeAttr(data.mercariListed || "") + '"></td>' +
+          '<td><input type="number" class="mercari-sold" min="0" step="1" placeholder="例:25" value="' + escapeAttr(data.mercariSold || "") + '"></td>' +
+          '<td class="auto-cell demand-score">—</td>' +
+          '<td><input type="number" class="amazon-price" min="0" step="1" placeholder="例:5980" value="' + escapeAttr(data.amazonPrice || "") + '"></td>' +
+          '<td><input type="number" class="amazon-sellers" min="0" step="1" placeholder="例:3" value="' + escapeAttr(data.amazonSellers || "") + '"></td>' +
+          '<td class="auto-cell price-diff">—</td>' +
+          '<td class="auto-cell price-mult">—</td>' +
+          '<td class="auto-cell est-profit">—</td>' +
+          '<td class="auto-cell est-margin">—</td>' +
+          '<td><select class="condition-select"><option value="">選択</option>' + optionsHtml(CONDITIONS, data.condition || "") + "</select></td>" +
+          '<td><select class="niche-select"><option value="">選択</option>' + optionsHtml(NICHE_OPTIONS, data.niche || "") + "</select></td>" +
+          '<td><input type="text" class="memo-input" placeholder="例:箱付きは希少。状態要確認" value="' + escapeAttr(data.memo || "") + '"></td>' +
+          '<td class="judge-cell"><span class="judge judge-empty">—</span><span class="score-detail"></span></td>' +
+          '<td class="no-print"><button type="button" class="btn btn-del" title="行を削除">×</button></td>';
+        tableBody.appendChild(tr);
+        bindRowEvents(tr);
+        return tr;
+      }
+
+      function bindRowEvents(tr) {
+        tr.querySelectorAll("input, select").forEach(function (el) {
+          el.addEventListener("input", function () {
+            if (el.type === "number") sanitizeNumberInput(el);
+            recalculateAll();
+          });
+          el.addEventListener("change", recalculateAll);
+        });
+        tr.querySelector(".btn-del").addEventListener("click", function () {
+          if (tableBody.rows.length <= 1) return;
+          tr.remove();
+          recalculateAll();
+        });
+      }
+
+      function scoreDemand(demand) {
+        if (demand >= 70) return 3;
+        if (demand >= 50) return 2;
+        if (demand >= 30) return 1;
+        return 0;
+      }
+
+      function scoreMultiplier(mult) {
+        if (mult >= 3) return 3;
+        if (mult >= 2) return 2;
+        if (mult >= 1.5) return 1;
+        return 0;
+      }
+
+      function scoreMargin(margin) {
+        if (margin >= 30) return 3;
+        if (margin >= 20) return 2;
+        if (margin >= 15) return 1;
+        return 0;
+      }
+
+      function scoreSellers(sellers, hasInput) {
+        if (!hasInput) return 0;
+        if (sellers <= 3) return 2;
+        if (sellers <= 10) return 1;
+        return 0;
+      }
+
+      function scoreNiche(niche) {
+        if (niche === "super") return 2;
+        if (niche === "niche") return 1;
+        return 0;
+      }
+
+      function rankFromTotal(total, ready) {
+        if (!ready) return { rank: "", label: "—", cls: "judge-empty", rowClass: "" };
+        if (total >= 10) return { rank: "S", label: "🏆 S:即仕入れ", cls: "judge-s", rowClass: "rank-s" };
+        if (total >= 7) return { rank: "A", label: "🟢 A:有望", cls: "judge-a", rowClass: "rank-a" };
+        if (total >= 5) return { rank: "B", label: "🟡 B:検討", cls: "judge-b", rowClass: "" };
+        if (total >= 3) return { rank: "C", label: "🟠 C:微妙", cls: "judge-c", rowClass: "" };
+        return { rank: "D", label: "🔴 D:見送り", cls: "judge-d", rowClass: "" };
+      }
+
+      function getRowRaw(tr) {
+        return {
+          name: tr.querySelector(".name-input").value.trim(),
+          genre: tr.querySelector(".genre-select").value,
+          mercariPrice: tr.querySelector(".mercari-price").value,
+          mercariListed: tr.querySelector(".mercari-listed").value,
+          mercariSold: tr.querySelector(".mercari-sold").value,
+          amazonPrice: tr.querySelector(".amazon-price").value,
+          amazonSellers: tr.querySelector(".amazon-sellers").value,
+          condition: tr.querySelector(".condition-select").value,
+          niche: tr.querySelector(".niche-select").value,
+          memo: tr.querySelector(".memo-input").value
+        };
+      }
+
+      function calcRow(tr, settings) {
+        var raw = getRowRaw(tr);
+        var mercari = toNum(raw.mercariPrice);
+        var listed = toNum(raw.mercariListed);
+        var sold = toNum(raw.mercariSold);
+        var amazon = toNum(raw.amazonPrice);
+        var sellers = toNum(raw.amazonSellers);
+
+        var hasMercari = raw.mercariPrice !== "";
+        var hasAmazon = raw.amazonPrice !== "";
+        var hasListed = raw.mercariListed !== "";
+        var hasSold = raw.mercariSold !== "";
+        var hasSellers = raw.amazonSellers !== "";
+
+        var denom = listed + sold;
+        var demand = denom > 0 ? (sold / denom) * 100 : 0;
+        var hasDemand = (hasListed || hasSold) && denom > 0;
+
+        var priceDiff = amazon - mercari;
+        var mult = mercari > 0 ? amazon / mercari : 0;
+        var amazonFee = amazon * (settings.feeRate / 100);
+        // 自己発送: 価格差 - Amazon手数料 - 送料 - 梱包資材（FBAなし）
+        var estProfit = priceDiff - amazonFee - settings.shipping - settings.pack;
+        var estMargin = amazon > 0 ? (estProfit / amazon) * 100 : 0;
+        var ready = hasMercari && hasAmazon && mercari > 0 && amazon > 0;
+
+        var sDemand = hasDemand ? scoreDemand(demand) : 0;
+        var sMult = ready ? scoreMultiplier(mult) : 0;
+        var sMargin = ready ? scoreMargin(estMargin) : 0;
+        var sSellers = scoreSellers(sellers, hasSellers);
+        var sNiche = scoreNiche(raw.niche);
+        var total = sDemand + sMult + sMargin + sSellers + sNiche;
+        var rank = rankFromTotal(total, ready);
+
+        return {
+          raw: raw,
+          demand: demand,
+          hasDemand: hasDemand,
+          priceDiff: priceDiff,
+          mult: mult,
+          estProfit: estProfit,
+          estMargin: estMargin,
+          ready: ready,
+          scores: { demand: sDemand, mult: sMult, margin: sMargin, sellers: sSellers, niche: sNiche, total: total },
+          rank: rank,
+          detail: "需要" + sDemand + "+価格差" + sMult + "+利益率" + sMargin + "+競合" + sSellers + "+ニッチ" + sNiche + "=" + total
+        };
+      }
+
+      function recalculateAll() {
+        var settings = {
+          feeRate: toNum(feeRateInput.value),
+          shipping: toNum(shippingInput.value),
+          pack: toNum(packInput.value)
+        };
+
+        var rows = Array.from(tableBody.rows);
+        var canDelete = rows.length > 1;
+        var researched = 0, sCount = 0, aCount = 0, saProfits = [];
+        var bestProfit = { name: "", profit: -Infinity };
+        var bestDemand = { name: "", demand: -Infinity };
+
+        rows.forEach(function (tr, idx) {
+          var r = calcRow(tr, settings);
+          tr.querySelector(".col-no").textContent = String(idx + 1);
+          tr.querySelector(".demand-score").textContent = r.hasDemand ? formatNum(r.demand, 1) : "—";
+
+          var diffEl = tr.querySelector(".price-diff");
+          var multEl = tr.querySelector(".price-mult");
+          var profitEl = tr.querySelector(".est-profit");
+          var marginEl = tr.querySelector(".est-margin");
+
+          if (r.ready) {
+            diffEl.textContent = formatYen(r.priceDiff);
+            diffEl.classList.toggle("text-pos", r.priceDiff > 0);
+            diffEl.classList.toggle("text-neg", r.priceDiff < 0);
+            multEl.textContent = formatNum(r.mult, 1) + "倍";
+            multEl.classList.toggle("text-gold", r.mult >= 2);
+            multEl.classList.toggle("text-neg", r.mult < 1.5);
+            profitEl.textContent = formatYen(r.estProfit);
+            profitEl.classList.toggle("text-pos", r.estProfit > 0);
+            profitEl.classList.toggle("text-neg", r.estProfit < 0);
+            marginEl.textContent = formatNum(r.estMargin, 1) + "%";
+            marginEl.classList.toggle("text-pos", r.estMargin >= 20);
+            marginEl.classList.toggle("text-neg", r.estMargin < 15);
+          } else {
+            diffEl.textContent = multEl.textContent = profitEl.textContent = marginEl.textContent = "—";
+            [diffEl, multEl, profitEl, marginEl].forEach(function (el) {
+              el.classList.remove("text-pos", "text-neg", "text-gold");
+            });
+          }
+
+          var judgeHtml = '<span class="judge ' + r.rank.cls + '">' + r.rank.label + "</span>";
+          if (r.ready) judgeHtml += '<span class="score-detail">' + r.detail + "</span>";
+          tr.querySelector(".judge-cell").innerHTML = judgeHtml;
+
+          tr.classList.remove("rank-s", "rank-a", "hidden-row");
+          if (r.rank.rowClass) tr.classList.add(r.rank.rowClass);
+          if (filterSAOnly && r.ready && !(r.rank.rank === "S" || r.rank.rank === "A")) {
+            tr.classList.add("hidden-row");
+          }
+
+          tr.querySelector(".btn-del").disabled = !canDelete;
+
+          if (r.raw.name) researched += 1;
+          if (r.ready && r.rank.rank === "S") sCount += 1;
+          if (r.ready && (r.rank.rank === "S" || r.rank.rank === "A")) {
+            aCount += 1;
+            saProfits.push(r.estProfit);
+          }
+          if (r.ready) {
+            var pname = r.raw.name || "（商品名未入力）";
+            if (r.estProfit > bestProfit.profit) bestProfit = { name: pname, profit: r.estProfit };
+            if (r.hasDemand && r.demand > bestDemand.demand) bestDemand = { name: pname, demand: r.demand };
+          }
+        });
+
+        document.getElementById("sumResearched").textContent = String(researched);
+
+        var sEl = document.getElementById("sumS");
+        if (sCount === 0) {
+          sEl.textContent = "まだありません。リサーチを続けましょう!";
+          sEl.style.fontSize = "0.95rem";
+          sEl.className = "value";
+        } else {
+          sEl.textContent = String(sCount);
+          sEl.style.fontSize = "";
+          sEl.className = "value text-gold";
+        }
+
+        document.getElementById("sumSA").textContent = String(aCount);
+        document.getElementById("sumSA").className = aCount > 0 ? "value text-pos" : "value";
+
+        var avgEl = document.getElementById("sumAvgProfit");
+        if (!saProfits.length) {
+          avgEl.textContent = "¥0";
+          avgEl.className = "value";
+        } else {
+          var avg = saProfits.reduce(function (a, b) { return a + b; }, 0) / saProfits.length;
+          avgEl.textContent = formatYen(avg);
+          avgEl.className = avg >= 0 ? "value text-pos" : "value text-neg";
+        }
+
+        var bp = document.getElementById("bestProfit");
+        if (bestProfit.profit > -Infinity) {
+          bp.textContent = bestProfit.name + "（" + formatYen(bestProfit.profit) + "）";
+          bp.className = "value text-pos";
+        } else {
+          bp.textContent = "—";
+          bp.className = "value";
+        }
+        bp.style.fontSize = "1.05rem";
+
+        var bd = document.getElementById("bestDemand");
+        if (bestDemand.demand > -Infinity) {
+          bd.textContent = bestDemand.name + "（需要スコア " + formatNum(bestDemand.demand, 1) + "）";
+          bd.className = "value text-gold";
+        } else {
+          bd.textContent = "—";
+          bd.className = "value";
+        }
+        bd.style.fontSize = "1.05rem";
+      }
+
+      function initRows(count) {
+        tableBody.innerHTML = "";
+        for (var i = 0; i < count; i++) createRow();
+        recalculateAll();
+      }
+
+      function collectData() {
+        return {
+          feeRate: feeRateInput.value,
+          shippingCost: shippingInput.value,
+          packCost: packInput.value,
+          filterSAOnly: filterSAOnly,
+          genreChecks: Array.from(document.querySelectorAll("#genreChecklist input[type=checkbox]")).map(function (cb) { return cb.checked; }),
+          rows: Array.from(tableBody.rows).map(getRowRaw),
+          savedAt: new Date().toISOString()
+        };
+      }
+
+      function loadData(data) {
+        if (!data) return;
+        feeRateInput.value = data.feeRate != null ? data.feeRate : "15";
+        shippingInput.value = data.shippingCost != null ? data.shippingCost : "400";
+        packInput.value = data.packCost != null ? data.packCost : (data.fbaFee != null ? "50" : "50");
+        filterSAOnly = !!data.filterSAOnly;
+        filterBtn.classList.toggle("active", filterSAOnly);
+        filterBtn.setAttribute("aria-pressed", filterSAOnly ? "true" : "false");
+        filterBtn.textContent = filterSAOnly ? "🔼 全行を表示" : "🔽 S・A判定のみ表示";
+
+        var checks = document.querySelectorAll("#genreChecklist input[type=checkbox]");
+        if (data.genreChecks && data.genreChecks.length) {
+          checks.forEach(function (cb, i) { cb.checked = !!data.genreChecks[i]; });
+        }
+
+        tableBody.innerHTML = "";
+        var rows = data.rows && data.rows.length ? data.rows : [];
+        if (!rows.length) {
+          initRows(INITIAL_ROWS);
+          return;
+        }
+        rows.forEach(function (r) { createRow(r); });
+        recalculateAll();
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("show");
+        void toastEl.offsetWidth;
+        toastEl.classList.add("show");
+      }
+
+      function csvEscape(str) {
+        var s = String(str == null ? "" : str);
+        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function nicheLabel(value) {
+        var found = NICHE_OPTIONS.find(function (n) { return n.value === value; });
+        return found ? found.label : "";
+      }
+
+      function downloadCsv() {
+        var settings = {
+          feeRate: toNum(feeRateInput.value),
+          shipping: toNum(shippingInput.value),
+          pack: toNum(packInput.value)
+        };
+        var headers = [
+          "No.", "商品名", "ジャンル", "メルカリ成約価格(円)", "メルカリ出品数", "メルカリSOLD数",
+          "需要スコア", "Amazon販売価格(円)", "Amazon出品者数", "価格差(円)", "価格差倍率",
+          "想定利益(円)", "想定利益率(%)", "コンディション", "ニッチ度", "メモ", "総合判定", "スコア内訳"
+        ];
+        var lines = [headers.join(",")];
+        Array.from(tableBody.rows).forEach(function (tr, idx) {
+          var r = calcRow(tr, settings);
+          lines.push([
+            idx + 1,
+            csvEscape(r.raw.name),
+            csvEscape(r.raw.genre),
+            r.raw.mercariPrice,
+            r.raw.mercariListed,
+            r.raw.mercariSold,
+            r.hasDemand ? r.demand.toFixed(1) : "",
+            r.raw.amazonPrice,
+            r.raw.amazonSellers,
+            r.ready ? Math.round(r.priceDiff) : "",
+            r.ready ? r.mult.toFixed(1) : "",
+            r.ready ? Math.round(r.estProfit) : "",
+            r.ready ? r.estMargin.toFixed(1) : "",
+            csvEscape(r.raw.condition),
+            csvEscape(nicheLabel(r.raw.niche)),
+            csvEscape(r.raw.memo),
+            csvEscape(r.rank.label),
+            csvEscape(r.ready ? r.detail : "")
+          ].join(","));
+        });
+
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "リサーチシート_" + todayStr() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSVをダウンロードしました ✅");
+      }
+
+      document.getElementById("btnAddRow").addEventListener("click", function () {
+        createRow();
+        recalculateAll();
+      });
+      document.getElementById("btnCsv").addEventListener("click", downloadCsv);
+      document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+
+      document.getElementById("btnClear").addEventListener("click", function () {
+        if (!window.confirm("全てのデータをクリアしますか?")) return;
+        feeRateInput.value = "15";
+        shippingInput.value = "400";
+        packInput.value = "50";
+        filterSAOnly = false;
+        filterBtn.classList.remove("active");
+        filterBtn.setAttribute("aria-pressed", "false");
+        filterBtn.textContent = "🔽 S・A判定のみ表示";
+        document.querySelectorAll("#genreChecklist input[type=checkbox]").forEach(function (cb) { cb.checked = false; });
+        initRows(INITIAL_ROWS);
+        showToast("データをクリアしました");
+      });
+
+      document.getElementById("btnSave").addEventListener("click", function () {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          showToast("データを保存しました ✅");
+        } catch (e) {
+          showToast("保存に失敗しました");
+        }
+      });
+
+      document.getElementById("btnLoad").addEventListener("click", function () {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            showToast("保存データがありません");
+            return;
+          }
+          loadData(JSON.parse(raw));
+          showToast("データを読み込みました ✅");
+        } catch (e) {
+          showToast("読み込みに失敗しました");
+        }
+      });
+
+      filterBtn.addEventListener("click", function () {
+        filterSAOnly = !filterSAOnly;
+        filterBtn.classList.toggle("active", filterSAOnly);
+        filterBtn.setAttribute("aria-pressed", filterSAOnly ? "true" : "false");
+        filterBtn.textContent = filterSAOnly ? "🔼 全行を表示" : "🔽 S・A判定のみ表示";
+        recalculateAll();
+      });
+
+      [feeRateInput, shippingInput, packInput].forEach(function (el) {
+        el.addEventListener("input", function () {
+          sanitizeNumberInput(el);
+          recalculateAll();
+        });
+      });
+
+      formatHeaderDate();
+      buildGenreChecklist();
+      initRows(INITIAL_ROWS);
+    })();
+  </script>
+</body>
+</html>

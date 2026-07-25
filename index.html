@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE登録特典一覧｜たなしゅんの物販チャンネル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #1a1a2e;
+      --accent: #e94560;
+      --gold: #f59e0b;
+      --bg: #f5f7fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(ellipse at 10% 0%, #ffe4e6 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 10%, #fef3c7 0%, transparent 40%),
+        var(--bg);
+      color: var(--main);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #e94560 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 22px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.3rem, 4vw, 1.7rem); font-weight: 900; margin-bottom: 8px; }
+    .sub { opacity: 0.9; font-size: 0.92rem; }
+    .cards { display: grid; gap: 14px; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 16px rgba(26,26,46,0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    a.card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(26,26,46,0.12);
+    }
+    .icon { font-size: 2rem; margin-bottom: 8px; }
+    .card h2 { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+    .card p { font-size: 0.86rem; color: #64748b; line-height: 1.55; margin-bottom: 10px; }
+    .go {
+      display: inline-block;
+      background: var(--main);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    a.card.gold .go { background: var(--gold); color: #1c1917; }
+    a.card.pink .go { background: var(--accent); }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">🎁 たなしゅんの物販チャンネル LINE登録特典</div>
+      <h1>特典一覧</h1>
+      <p class="sub">国内物販・自己発送向けツール＆チェックリスト</p>
+    </header>
+
+    <div class="cards">
+      <a class="card pink" href="./checklist/">
+        <div class="icon">🛡️</div>
+        <h2>失敗回避チェックリスト</h2>
+        <p>初心者が最初の3ヶ月で陥る落とし穴を潰す、自己発送専用の完全版チェックリスト。</p>
+        <span class="go">開く →</span>
+      </a>
+
+      <a class="card" href="./profit/">
+        <div class="icon">📊</div>
+        <h2>売上管理表（利益管理テンプレート）</h2>
+        <p>注文入力だけで利益・利益率・純利益を自動計算。Excel / スプレッドシート出力対応。</p>
+        <span class="go">開く →</span>
+      </a>
+
+      <a class="card gold" href="./research/">
+        <div class="icon">🔍</div>
+        <h2>ニッチ商品リサーチシート</h2>
+        <p>メルカリ仕入れ → Amazon自己発送。入力するだけで利益商品を自動判定。</p>
+        <span class="go">開く →</span>
+      </a>
+    </div>
+
+    <footer>© 2025 たなしゅんの物販チャンネル</footer>
+  </div>
+</body>
+</html>

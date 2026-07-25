@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>売上管理表｜たなしゅんの物販チャンネル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #1a1a2e;
+      --accent: #e94560;
+      --positive: #16a34a;
+      --bg: #f0f2f5;
+      --card: #ffffff;
+      --header-blue: #dbeafe;
+      --subtotal-pink: #fce7f3;
+      --fixed-orange: #ffedd5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --row-alt: #f9fafb;
+      --shadow: 0 2px 12px rgba(26, 26, 46, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 13px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #e94560 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 24px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .site-header .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+
+    .header-note { font-size: 11px; opacity: 0.7; }
+
+    .header-date {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 800px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 12px 10px;
+      border-top: 3px solid var(--main);
+    }
+
+    .kpi.pink { border-top-color: #ec4899; background: #fdf2f8; }
+    .kpi.orange { border-top-color: #f97316; background: #fff7ed; }
+    .kpi.green { border-top-color: var(--positive); }
+    .kpi.blue { border-top-color: #3b82f6; }
+
+    .kpi .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi .val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi .sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .text-pos { color: var(--positive) !important; }
+    .text-neg { color: var(--accent) !important; }
+
+    /* Settings + Fixed costs */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 960px) {
+      .panel-grid { grid-template-columns: 1fr 1.4fr; }
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--main);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field .hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+    .fixed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .fixed-table th {
+      background: #fed7aa;
+      color: #9a3412;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 800;
+    }
+
+    .fixed-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #fdba74;
+      background: var(--fixed-orange);
+    }
+
+    .fixed-table input[type="text"],
+    .fixed-table input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #fdba74;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+
+    .fixed-table input[type="number"] { text-align: right; font-weight: 700; }
+
+    .fixed-total-row td {
+      background: #ffedd5;
+      font-weight: 900;
+      border-top: 2px solid #f97316;
+    }
+
+    .net-box {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #fff7ed, #ffedd5);
+      border: 2px solid #f97316;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .net-box .title { font-weight: 900; color: #9a3412; font-size: 0.95rem; }
+    .net-box .amount { font-size: 1.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    /* Guide */
+    details.guide {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+      margin-bottom: 12px;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--main);
+      list-style: none;
+    }
+
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide summary::after { content: "＋"; float: right; color: var(--accent); font-weight: 900; }
+    details.guide[open] summary::after { content: "−"; }
+
+    .guide-body {
+      padding: 0 14px 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .guide-body strong { color: var(--main); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .toolbar .spacer { flex: 1; }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-main { background: var(--main); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--main); border: 1.5px solid var(--border); }
+    .btn-danger { background: #fff; color: var(--accent); border: 1.5px solid #fecaca; }
+    .btn-green { background: var(--positive); color: #fff; }
+    .btn-toggle { background: #fff; border: 1.5px solid var(--border); color: var(--main); }
+    .btn-toggle.on { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+
+    .filter-select {
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .alert-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    .chip.warn { background: #fee2e2; color: #b91c1c; }
+    .chip.ok { background: #dcfce7; color: #15803d; }
+    .chip.info { background: #dbeafe; color: #1d4ed8; }
+
+    /* Spreadsheet table */
+    .sheet-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-height: 68vh;
+      background: #fff;
+    }
+
+    table.sheet {
+      width: 100%;
+      min-width: 1480px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.78rem;
+    }
+
+    .sheet thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--header-blue);
+      color: #1e3a8a;
+      font-weight: 800;
+      text-align: center;
+      padding: 10px 6px;
+      border-bottom: 2px solid #93c5fd;
+      white-space: nowrap;
+    }
+
+    .sheet tbody td {
+      padding: 5px 4px;
+      border-bottom: 1px solid #e5e7eb;
+      border-right: 1px solid #f3f4f6;
+      vertical-align: middle;
+      text-align: center;
+      background: #fff;
+    }
+
+    .sheet tbody tr:nth-child(even) td { background: var(--row-alt); }
+
+    .sheet tbody tr.row-loss td { background: #fef2f2 !important; }
+    .sheet tbody tr.row-good td { background: #f0fdf4 !important; }
+    .sheet tbody tr.hidden-row { display: none; }
+
+    .sheet input[type="text"],
+    .sheet input[type="number"],
+    .sheet input[type="date"],
+    .sheet select {
+      width: 100%;
+      min-width: 64px;
+      padding: 5px 6px;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .sheet input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
+    .sheet input.name-input { text-align: left; min-width: 110px; }
+    .sheet input.order-input,
+    .sheet input.buyer-input { text-align: left; min-width: 90px; }
+
+    .sheet input:focus,
+    .sheet select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+    }
+
+    .sheet select { cursor: pointer; min-width: 88px; }
+
+    .col-no {
+      width: 36px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc !important;
+    }
+
+    .auto-cell {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding: 5px 8px !important;
+    }
+
+    .fee-cell input { background: #f8fafc; }
+
+    .margin-pill {
+      display: inline-block;
+      min-width: 58px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    .m-excellent { background: #dcfce7; color: #166534; }
+    .m-good { background: #ecfccb; color: #3f6212; }
+    .m-ok { background: #fef9c3; color: #854d0e; }
+    .m-warn { background: #ffedd5; color: #c2410c; }
+    .m-bad { background: #fee2e2; color: #b91c1c; }
+    .m-empty { color: var(--muted); font-weight: 500; background: transparent; }
+
+    .stock-in { color: #1d4ed8; font-weight: 800; }
+    .stock-out { color: #dc2626; font-weight: 800; }
+    .mail-done { color: #15803d; font-weight: 700; }
+    .mail-wait { color: #b45309; font-weight: 700; }
+
+    .btn-del {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 5px;
+      padding: 3px 7px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-del:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+    .btn-del:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* Subtotal bar under table */
+    .subtotal-bar {
+      margin-top: 10px;
+      background: var(--subtotal-pink);
+      border: 1px solid #f9a8d4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+    }
+
+    @media (min-width: 800px) {
+      .subtotal-bar { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .subtotal-bar .item .k {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
+    .subtotal-bar .item .v {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #831843;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-footer {
+      background: var(--main);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .site-footer .msg { font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+    .site-footer .cta { font-size: 0.82rem; opacity: 0.9; margin-bottom: 10px; }
+    .site-footer .copy { font-size: 11px; opacity: 0.55; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 9999;
+      background: var(--main);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      border-left: 4px solid var(--accent);
+    }
+
+    .toast.show { animation: toastFade 2s ease forwards; }
+
+    @keyframes toastFade {
+      0% { opacity: 0; transform: translateY(-8px); }
+      12% { opacity: 1; transform: translateY(0); }
+      80% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 9pt; }
+      .page { max-width: none; padding: 0; }
+      .no-print { display: none !important; }
+      .site-header { border-radius: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .sheet-wrap { max-height: none; overflow: visible; }
+      table.sheet { min-width: 0; font-size: 7.5pt; }
+      .sheet input, .sheet select {
+        border: none; background: transparent; padding: 1px; appearance: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .page { padding: 10px 8px 36px; }
+      .actions .btn { flex: 1 1 calc(50% - 8px); justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <div class="header-badge">LINE登録特典 ／ 国内物販</div>
+          <h1>📊 売上管理表（利益管理テンプレート）</h1>
+          <p class="subtitle">注文を入力するだけで利益・利益率・純利益を自動計算｜Excel / スプレッドシート出力対応</p>
+          <p class="header-note">※たなしゅんの物販チャンネル LINE登録特典</p>
+        </div>
+        <div class="header-date" id="headerDate">----/--/--</div>
+      </div>
+    </header>
+
+    <!-- KPI -->
+    <section class="card">
+      <div class="section-label">📈 今月の成績サマリー</div>
+      <div class="kpi-grid">
+        <div class="kpi blue">
+          <div class="lbl">売上合計</div>
+          <div class="val" id="kpiSales">¥0</div>
+          <div class="sub" id="kpiCount">0件</div>
+        </div>
+        <div class="kpi pink">
+          <div class="lbl">合計利益（商品）</div>
+          <div class="val" id="kpiProfit">¥0</div>
+          <div class="sub" id="kpiMargin">利益率 —</div>
+        </div>
+        <div class="kpi orange">
+          <div class="lbl">固定費合計</div>
+          <div class="val" id="kpiFixed">¥0</div>
+        </div>
+        <div class="kpi green">
+          <div class="lbl">純利益</div>
+          <div class="val" id="kpiNet">¥0</div>
+          <div class="sub">商品利益 − 固定費</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">平均利益 / 件</div>
+          <div class="val" id="kpiAvg">¥0</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">要対応</div>
+          <div class="val" id="kpiTodo" style="font-size:1rem;">なし</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings + Fixed -->
+    <section class="card no-print">
+      <div class="panel-grid">
+        <div>
+          <div class="section-label">⚙️ 共通設定</div>
+          <div class="mini-grid">
+            <div class="field">
+              <label for="feeRate">Amazon手数料率（%）</label>
+              <input type="number" id="feeRate" min="0" max="100" step="0.1" value="15">
+              <p class="hint">カテゴリにより8〜15%。不明なら15%</p>
+            </div>
+            <div class="field">
+              <label for="monthFilter">表示月</label>
+              <input type="month" id="monthFilter">
+              <p class="hint">空欄で全期間表示</p>
+            </div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="autoFee" checked>
+            手数料を売上×手数料率で自動計算する
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="autoShip" checked>
+            発送方法に応じて送料を自動入力する
+          </label>
+        </div>
+
+        <div>
+          <div class="section-label">🧾 月額固定費（純利益の計算に使用）</div>
+          <table class="fixed-table">
+            <thead>
+              <tr>
+                <th style="width:55%;">項目</th>
+                <th>金額（円）</th>
+              </tr>
+            </thead>
+            <tbody id="fixedBody"></tbody>
+            <tfoot>
+              <tr class="fixed-total-row">
+                <td>固定費合計</td>
+                <td id="fixedTotal" style="text-align:right;">¥0</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="net-box">
+            <div class="title">純利益 ＝ 商品合計利益 − 固定費合計</div>
+            <div class="amount" id="netProfitDisplay">¥0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <details class="guide no-print">
+      <summary>📖 使い方ガイド（クリックで開く）</summary>
+      <div class="guide-body">
+        <p><strong>1.</strong> 上部の手数料率と固定費を、自分の運用に合わせて設定します。</p>
+        <p><strong>2.</strong> 下の表に注文を1行ずつ入力。売上を入れると手数料・利益・利益率が自動計算されます。</p>
+        <p><strong>3.</strong> 発送方法を選ぶと送料が自動入力されます（オフにもできます）。</p>
+        <p><strong>4.</strong> 「在庫なし」「注文メール未送信」は上部のアラートで件数確認できます。</p>
+        <p><strong>5.</strong> 「CSVダウンロード」でExcel / Googleスプレッドシートにそのまま取り込めます（UTF-8 BOM付き）。</p>
+        <p><strong>ポイント：</strong>感覚ではなく数字で判断する。利益率15%未満の商品は見直し候補です。</p>
+      </div>
+    </details>
+
+    <!-- Main sheet -->
+    <section class="card">
+      <div class="section-label">
+        <span>🧾 売上明細（スプレッドシート形式）</span>
+        <span style="font-size:0.75rem;font-weight:600;color:var(--muted);">国内物販｜注文単位で管理</span>
+      </div>
+
+      <div class="toolbar no-print">
+        <button type="button" class="btn btn-main" id="btnAddRow">＋ 行を追加</button>
+        <button type="button" class="btn btn-outline" id="btnAdd5">＋ 5行追加</button>
+        <select class="filter-select" id="stockFilter">
+          <option value="all">在庫：すべて</option>
+          <option value="在庫あり">在庫ありのみ</option>
+          <option value="在庫なし">在庫なしのみ</option>
+        </select>
+        <select class="filter-select" id="mailFilter">
+          <option value="all">メール：すべて</option>
+          <option value="未送信">未送信のみ</option>
+          <option value="送信済み">送信済みのみ</option>
+        </select>
+        <button type="button" class="btn btn-toggle" id="btnLowMargin">⚠ 利益率15%未満のみ</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-green" id="btnCsv">📋 CSVダウンロード（Excel用）</button>
+      </div>
+
+      <div class="alert-chips no-print" id="alertChips"></div>
+
+      <div class="sheet-wrap">
+        <table class="sheet" id="salesSheet">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>日付</th>
+              <th>売上</th>
+              <th>手数料</th>
+              <th>仕入れ値</th>
+              <th>送料</th>
+              <th>発送方法</th>
+              <th>経費(ポイント等)</th>
+              <th>利益</th>
+              <th>利益率</th>
+              <th>商品名</th>
+              <th>注文番号</th>
+              <th>購入者名</th>
+              <th>在庫有無</th>
+              <th>注文メール</th>
+              <th class="no-print">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="subtotal-bar">
+        <div class="item"><div class="k">小計｜売上</div><div class="v" id="sumSales">¥0</div></div>
+        <div class="item"><div class="k">小計｜手数料</div><div class="v" id="sumFee">¥0</div></div>
+        <div class="item"><div class="k">小計｜仕入れ値</div><div class="v" id="sumCost">¥0</div></div>
+        <div class="item"><div class="k">小計｜経費(送料+その他)</div><div class="v" id="sumExp">¥0</div></div>
+        <div class="item"><div class="k">合計利益</div><div class="v" id="sumProfit">¥0</div></div>
+        <div class="item"><div class="k">全体利益率</div><div class="v" id="sumMargin">—</div></div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="card no-print">
+      <div class="section-label">🛠️ 便利機能</div>
+      <div class="actions">
+        <button type="button" class="btn btn-green" id="btnCsv2">📋 CSVダウンロード</button>
+        <button type="button" class="btn btn-outline" id="btnPrint">🖨️ 印刷する</button>
+        <button type="button" class="btn btn-danger" id="btnClear">🗑️ 全データクリア</button>
+        <button type="button" class="btn btn-accent" id="btnSave">💾 データ保存</button>
+        <button type="button" class="btn btn-outline" id="btnLoad">📂 データ読み込み</button>
+        <button type="button" class="btn btn-outline" id="btnSample">✨ サンプルデータ入力</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="msg">この売上管理表で、感覚ではなく数字で判断する物販を始めましょう！</p>
+      <p class="cta">さらに詳しい物販ノウハウはたなしゅんの物販チャンネルで配信中</p>
+      <p class="copy">© 2025 たなしゅんの物販チャンネル All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "tanashun_sales_sheet_v2";
+      var INITIAL_ROWS = 12;
+
+      var SHIP_PRESETS = {
+        "ネコポス": 210,
+        "ゆうパケット": 250,
+        "クリックポスト": 185,
+        "宅急便コンパクト": 450,
+        "ゆうパック": 800,
+        "定形外郵便": 180,
+        "手渡し": 0,
+        "その他": 0
+      };
+
+      var SHIP_OPTIONS = Object.keys(SHIP_PRESETS);
+      var STOCK_OPTIONS = ["在庫あり", "在庫なし"];
+      var MAIL_OPTIONS = ["未送信", "送信済み"];
+
+      var DEFAULT_FIXED = [
+        { name: "Amazon出品料", amount: "" },
+        { name: "リサーチツール", amount: "" },
+        { name: "出品ツール", amount: "" },
+        { name: "外注費", amount: "" },
+        { name: "経費（発送代行・梱包資材など）", amount: "" },
+        { name: "仕入・仕入後キャンセル", amount: "" }
+      ];
+
+      var tableBody = document.getElementById("tableBody");
+      var fixedBody = document.getElementById("fixedBody");
+      var feeRateInput = document.getElementById("feeRate");
+      var autoFeeInput = document.getElementById("autoFee");
+      var autoShipInput = document.getElementById("autoShip");
+      var monthFilter = document.getElementById("monthFilter");
+      var stockFilter = document.getElementById("stockFilter");
+      var mailFilter = document.getElementById("mailFilter");
+      var lowMarginOnly = false;
+      var toastEl = document.getElementById("toast");
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      }
+
+      function formatHeaderDate() {
+        var d = new Date();
+        var week = ["日", "月", "火", "水", "木", "金", "土"];
+        document.getElementById("headerDate").textContent =
+          d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + week[d.getDay()] + "）";
+      }
+
+      function toNum(v) {
+        if (v === "" || v == null) return 0;
+        var n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function yen(n) {
+        return "¥" + Math.round(n).toLocaleString("ja-JP");
+      }
+
+      function escapeAttr(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;");
+      }
+
+      function sanitizeNumberInput(input) {
+        var v = input.value;
+        if (v === "") return;
+        if (!/^\d*\.?\d*$/.test(v)) {
+          input.value = v.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+        }
+        if (toNum(input.value) < 0) input.value = "0";
+      }
+
+      function optionsHtml(list, selected) {
+        return list.map(function (v) {
+          return '<option value="' + escapeAttr(v) + '"' + (v === selected ? " selected" : "") + ">" + escapeAttr(v) + "</option>";
+        }).join("");
+      }
+
+      function marginClass(m, has) {
+        if (!has) return "m-empty";
+        if (m >= 40) return "m-excellent";
+        if (m >= 25) return "m-good";
+        if (m >= 15) return "m-ok";
+        if (m >= 5) return "m-warn";
+        return "m-bad";
+      }
+
+      function buildFixed(rows) {
+        fixedBody.innerHTML = "";
+        (rows || DEFAULT_FIXED).forEach(function (item, idx) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><input type="text" class="fixed-name" value="' + escapeAttr(item.name || "") + '" placeholder="項目名"></td>' +
+            '<td><input type="number" class="fixed-amount" min="0" step="1" value="' + escapeAttr(item.amount === 0 || item.amount ? String(item.amount) : "") + '" placeholder="0"></td>';
+          fixedBody.appendChild(tr);
+          tr.querySelectorAll("input").forEach(function (el) {
+            el.addEventListener("input", function () {
+              if (el.type === "number") sanitizeNumberInput(el);
+              recalculateAll();
+            });
+          });
+        });
+      }
+
+      function createRow(data) {
+        data = data || {};
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td class="col-no"></td>' +
+          '<td><input type="date" class="date-input" value="' + escapeAttr(data.date || "") + '"></td>' +
+          '<td><input type="number" class="sales" min="0" step="1" placeholder="例:2980" value="' + escapeAttr(data.sales || "") + '"></td>' +
+          '<td class="fee-cell"><input type="number" class="fee" min="0" step="1" placeholder="自動" value="' + escapeAttr(data.fee || "") + '"></td>' +
+          '<td><input type="number" class="cost" min="0" step="1" placeholder="例:800" value="' + escapeAttr(data.cost || "") + '"></td>' +
+          '<td><input type="number" class="ship" min="0" step="1" placeholder="例:210" value="' + escapeAttr(data.ship || "") + '"></td>' +
+          '<td><select class="ship-method"><option value="">選択</option>' + optionsHtml(SHIP_OPTIONS, data.shipMethod || "") + "</select></td>" +
+          '<td><input type="number" class="expense" min="0" step="1" placeholder="例:0" value="' + escapeAttr(data.expense || "") + '"></td>' +
+          '<td class="auto-cell profit-cell">—</td>' +
+          '<td class="auto-cell margin-cell"><span class="margin-pill m-empty">—</span></td>' +
+          '<td><input type="text" class="name-input" placeholder="例:ブロマイド" value="' + escapeAttr(data.name || "") + '"></td>' +
+          '<td><input type="text" class="order-input" placeholder="注文番号" value="' + escapeAttr(data.orderNo || "") + '"></td>' +
+          '<td><input type="text" class="buyer-input" placeholder="購入者名" value="' + escapeAttr(data.buyer || "") + '"></td>' +
+          '<td><select class="stock-select"><option value="">選択</option>' + optionsHtml(STOCK_OPTIONS, data.stock || "") + "</select></td>" +
+          '<td><select class="mail-select"><option value="">選択</option>' + optionsHtml(MAIL_OPTIONS, data.mail || "") + "</select></td>" +
+          '<td class="no-print"><button type="button" class="btn-del" title="行削除">×</button></td>';
+
+        tableBody.appendChild(tr);
+        bindRow(tr);
+        return tr;
+      }
+
+      function bindRow(tr) {
+        var shipSelect = tr.querySelector(".ship-method");
+        var shipInput = tr.querySelector(".ship");
+        var salesInput = tr.querySelector(".sales");
+        var feeInput = tr.querySelector(".fee");
+
+        tr.querySelectorAll("input, select").forEach(function (el) {
+          el.addEventListener("input", function () {
+            if (el.type === "number") sanitizeNumberInput(el);
+            if (el === shipSelect && autoShipInput.checked) {
+              var preset = SHIP_PRESETS[shipSelect.value];
+              if (preset != null) shipInput.value = String(preset);
+            }
+            if ((el === salesInput || el === feeRateInput) && autoFeeInput.checked) {
+              // handled in recalculate
+            }
+            recalculateAll();
+          });
+          el.addEventListener("change", recalculateAll);
+        });
+
+        tr.querySelector(".btn-del").addEventListener("click", function () {
+          if (tableBody.rows.length <= 1) return;
+          tr.remove();
+          recalculateAll();
+        });
+      }
+
+      function getRowRaw(tr) {
+        return {
+          date: tr.querySelector(".date-input").value,
+          sales: tr.querySelector(".sales").value,
+          fee: tr.querySelector(".fee").value,
+          cost: tr.querySelector(".cost").value,
+          ship: tr.querySelector(".ship").value,
+          shipMethod: tr.querySelector(".ship-method").value,
+          expense: tr.querySelector(".expense").value,
+          name: tr.querySelector(".name-input").value,
+          orderNo: tr.querySelector(".order-input").value,
+          buyer: tr.querySelector(".buyer-input").value,
+          stock: tr.querySelector(".stock-select").value,
+          mail: tr.querySelector(".mail-select").value
+        };
+      }
+
+      function monthOf(dateStr) {
+        if (!dateStr) return "";
+        return dateStr.slice(0, 7);
+      }
+
+      function rowVisible(raw, calc) {
+        var month = monthFilter.value;
+        if (month && monthOf(raw.date) !== month && raw.date) return false;
+        if (month && !raw.date && !raw.name && !raw.sales) return true; // keep empty rows
+
+        var sf = stockFilter.value;
+        if (sf !== "all" && raw.stock && raw.stock !== sf) return false;
+        if (sf !== "all" && !raw.stock && (raw.sales || raw.name)) return false;
+
+        var mf = mailFilter.value;
+        if (mf !== "all" && raw.mail && raw.mail !== mf) return false;
+        if (mf !== "all" && !raw.mail && (raw.sales || raw.name)) return false;
+
+        if (lowMarginOnly) {
+          if (!calc.hasSales) return false;
+          if (calc.margin >= 15) return false;
+        }
+        return true;
+      }
+
+      function recalculateAll() {
+        var feeRate = toNum(feeRateInput.value);
+        var autoFee = autoFeeInput.checked;
+        var rows = Array.from(tableBody.rows);
+        var canDelete = rows.length > 1;
+
+        var sumSales = 0, sumFee = 0, sumCost = 0, sumShip = 0, sumExpense = 0, sumProfit = 0;
+        var count = 0;
+        var outStock = 0, unsent = 0, lowMargin = 0;
+
+        // Fixed costs
+        var fixedTotal = 0;
+        Array.from(fixedBody.querySelectorAll("tr")).forEach(function (tr) {
+          fixedTotal += toNum(tr.querySelector(".fixed-amount").value);
+        });
+        document.getElementById("fixedTotal").textContent = yen(fixedTotal);
+
+        rows.forEach(function (tr, idx) {
+          var raw = getRowRaw(tr);
+          var sales = toNum(raw.sales);
+          var hasSales = raw.sales !== "" && sales >= 0 && (raw.sales !== "" || raw.name || raw.cost);
+
+          // Auto fee
+          if (autoFee && raw.sales !== "") {
+            var calcFee = Math.round(sales * feeRate / 100);
+            tr.querySelector(".fee").value = String(calcFee);
+            raw.fee = String(calcFee);
+          }
+
+          var fee = toNum(raw.fee);
+          var cost = toNum(raw.cost);
+          var ship = toNum(raw.ship);
+          var expense = toNum(raw.expense);
+          var profit = sales - fee - cost - ship - expense;
+          var margin = sales > 0 ? (profit / sales) * 100 : 0;
+          var active = raw.sales !== "" || raw.name.trim() !== "" || raw.cost !== "";
+
+          var calc = { hasSales: raw.sales !== "" && sales > 0, profit: profit, margin: margin, active: active };
+
+          tr.querySelector(".col-no").textContent = String(idx + 1);
+
+          var profitEl = tr.querySelector(".profit-cell");
+          if (calc.hasSales || active && (raw.cost !== "" || raw.fee !== "")) {
+            profitEl.textContent = yen(profit);
+            profitEl.classList.toggle("text-pos", profit > 0);
+            profitEl.classList.toggle("text-neg", profit < 0);
+          } else {
+            profitEl.textContent = "—";
+            profitEl.classList.remove("text-pos", "text-neg");
+          }
+
+          var marginEl = tr.querySelector(".margin-cell");
+          if (calc.hasSales) {
+            marginEl.innerHTML =
+              '<span class="margin-pill ' + marginClass(margin, true) + '">' +
+              margin.toLocaleString("ja-JP", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
+              "%</span>";
+          } else {
+            marginEl.innerHTML = '<span class="margin-pill m-empty">—</span>';
+          }
+
+          // Stock / mail color via class on select
+          var stockSel = tr.querySelector(".stock-select");
+          stockSel.classList.toggle("stock-in", raw.stock === "在庫あり");
+          stockSel.classList.toggle("stock-out", raw.stock === "在庫なし");
+          var mailSel = tr.querySelector(".mail-select");
+          mailSel.classList.toggle("mail-done", raw.mail === "送信済み");
+          mailSel.classList.toggle("mail-wait", raw.mail === "未送信");
+
+          tr.classList.toggle("row-loss", calc.hasSales && profit < 0);
+          tr.classList.toggle("row-good", calc.hasSales && margin >= 40);
+
+          var visible = rowVisible(raw, calc);
+          tr.classList.toggle("hidden-row", !visible);
+
+          tr.querySelector(".btn-del").disabled = !canDelete;
+
+          // Only sum visible + active rows for month filter consistency
+          var inMonth = !monthFilter.value || !raw.date || monthOf(raw.date) === monthFilter.value;
+          if (inMonth && calc.hasSales) {
+            sumSales += sales;
+            sumFee += fee;
+            sumCost += cost;
+            sumShip += ship;
+            sumExpense += expense;
+            sumProfit += profit;
+            count += 1;
+            if (margin < 15) lowMargin += 1;
+          }
+          if (inMonth && raw.stock === "在庫なし") outStock += 1;
+          if (inMonth && raw.mail === "未送信" && (calc.hasSales || raw.name)) unsent += 1;
+        });
+
+        var sumExp = sumShip + sumExpense;
+        var overallMargin = sumSales > 0 ? (sumProfit / sumSales) * 100 : null;
+        var net = sumProfit - fixedTotal;
+
+        // Subtotal bar
+        document.getElementById("sumSales").textContent = yen(sumSales);
+        document.getElementById("sumFee").textContent = yen(sumFee);
+        document.getElementById("sumCost").textContent = yen(sumCost);
+        document.getElementById("sumExp").textContent = yen(sumExp);
+        document.getElementById("sumProfit").textContent = yen(sumProfit);
+        document.getElementById("sumProfit").className = "v " + (sumProfit >= 0 ? "text-pos" : "text-neg");
+        document.getElementById("sumMargin").textContent =
+          overallMargin == null ? "—" : overallMargin.toLocaleString("ja-JP", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+
+        // KPI
+        document.getElementById("kpiSales").textContent = yen(sumSales);
+        document.getElementById("kpiCount").textContent = count + "件";
+        var kp = document.getElementById("kpiProfit");
+        kp.textContent = yen(sumProfit);
+        kp.className = "val " + (sumProfit >= 0 ? "text-pos" : "text-neg");
+        document.getElementById("kpiMargin").textContent =
+          overallMargin == null ? "利益率 —" : "利益率 " + overallMargin.toLocaleString("ja-JP", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+        document.getElementById("kpiFixed").textContent = yen(fixedTotal);
+        var kn = document.getElementById("kpiNet");
+        kn.textContent = yen(net);
+        kn.className = "val " + (net >= 0 ? "text-pos" : "text-neg");
+        document.getElementById("netProfitDisplay").textContent = yen(net);
+        document.getElementById("netProfitDisplay").className = "amount " + (net >= 0 ? "text-pos" : "text-neg");
+        document.getElementById("kpiAvg").textContent = count ? yen(sumProfit / count) : "¥0";
+
+        var todoParts = [];
+        if (outStock) todoParts.push("在庫なし" + outStock);
+        if (unsent) todoParts.push("未送信" + unsent);
+        if (lowMargin) todoParts.push("低利益率" + lowMargin);
+        var todoEl = document.getElementById("kpiTodo");
+        if (!todoParts.length) {
+          todoEl.textContent = "なし ✅";
+          todoEl.className = "val text-pos";
+          todoEl.style.fontSize = "1rem";
+        } else {
+          todoEl.textContent = todoParts.join(" / ");
+          todoEl.className = "val text-neg";
+          todoEl.style.fontSize = "0.95rem";
+        }
+
+        // Chips
+        var chips = [];
+        chips.push('<span class="chip info">表示中の売上件数: ' + count + "件</span>");
+        if (outStock) chips.push('<span class="chip warn">在庫なし: ' + outStock + "件</span>");
+        else chips.push('<span class="chip ok">在庫切れなし</span>');
+        if (unsent) chips.push('<span class="chip warn">注文メール未送信: ' + unsent + "件</span>");
+        else chips.push('<span class="chip ok">メール対応OK</span>');
+        if (lowMargin) chips.push('<span class="chip warn">利益率15%未満: ' + lowMargin + "件</span>");
+        document.getElementById("alertChips").innerHTML = chips.join("");
+      }
+
+      function initRows(n) {
+        tableBody.innerHTML = "";
+        for (var i = 0; i < n; i++) createRow();
+        recalculateAll();
+      }
+
+      function collectData() {
+        var fixed = Array.from(fixedBody.querySelectorAll("tr")).map(function (tr) {
+          return {
+            name: tr.querySelector(".fixed-name").value,
+            amount: tr.querySelector(".fixed-amount").value
+          };
+        });
+        return {
+          feeRate: feeRateInput.value,
+          autoFee: autoFeeInput.checked,
+          autoShip: autoShipInput.checked,
+          monthFilter: monthFilter.value,
+          fixed: fixed,
+          rows: Array.from(tableBody.rows).map(getRowRaw),
+          savedAt: new Date().toISOString()
+        };
+      }
+
+      function loadData(data) {
+        if (!data) return;
+        feeRateInput.value = data.feeRate != null ? data.feeRate : "15";
+        autoFeeInput.checked = data.autoFee !== false;
+        autoShipInput.checked = data.autoShip !== false;
+        monthFilter.value = data.monthFilter || "";
+        buildFixed(data.fixed && data.fixed.length ? data.fixed : DEFAULT_FIXED);
+        tableBody.innerHTML = "";
+        var rows = data.rows && data.rows.length ? data.rows : [];
+        if (!rows.length) {
+          initRows(INITIAL_ROWS);
+          return;
+        }
+        rows.forEach(function (r) { createRow(r); });
+        recalculateAll();
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("show");
+        void toastEl.offsetWidth;
+        toastEl.classList.add("show");
+      }
+
+      function csvEscape(str) {
+        var s = String(str == null ? "" : str);
+        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function downloadCsv() {
+        var headers = [
+          "No.", "日付", "売上", "手数料", "仕入れ値", "送料", "発送方法",
+          "経費(ポイント等)", "利益", "利益率(%)", "商品名", "注文番号",
+          "購入者名", "在庫有無", "注文メール"
+        ];
+        var lines = [headers.join(",")];
+        var feeRate = toNum(feeRateInput.value);
+
+        Array.from(tableBody.rows).forEach(function (tr, idx) {
+          var raw = getRowRaw(tr);
+          var sales = toNum(raw.sales);
+          var fee = autoFeeInput.checked && raw.sales !== ""
+            ? Math.round(sales * feeRate / 100)
+            : toNum(raw.fee);
+          var cost = toNum(raw.cost);
+          var ship = toNum(raw.ship);
+          var expense = toNum(raw.expense);
+          var profit = sales - fee - cost - ship - expense;
+          var margin = sales > 0 ? (profit / sales) * 100 : "";
+
+          lines.push([
+            idx + 1,
+            raw.date,
+            raw.sales,
+            raw.sales !== "" ? fee : "",
+            raw.cost,
+            raw.ship,
+            csvEscape(raw.shipMethod),
+            raw.expense,
+            raw.sales !== "" ? Math.round(profit) : "",
+            margin === "" ? "" : margin.toFixed(1),
+            csvEscape(raw.name),
+            csvEscape(raw.orderNo),
+            csvEscape(raw.buyer),
+            csvEscape(raw.stock),
+            csvEscape(raw.mail)
+          ].join(","));
+        });
+
+        // Append summary section for spreadsheet users
+        lines.push("");
+        lines.push("【固定費】");
+        Array.from(fixedBody.querySelectorAll("tr")).forEach(function (tr) {
+          lines.push([
+            csvEscape(tr.querySelector(".fixed-name").value),
+            tr.querySelector(".fixed-amount").value
+          ].join(","));
+        });
+        lines.push(["固定費合計", document.getElementById("fixedTotal").textContent.replace(/[¥,]/g, "")].join(","));
+        lines.push(["純利益", document.getElementById("netProfitDisplay").textContent.replace(/[¥,]/g, "")].join(","));
+
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "売上管理表_" + todayStr() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSVをダウンロードしました（Excelで開けます）✅");
+      }
+
+      function loadSample() {
+        if (!window.confirm("サンプルデータを入力しますか？（現在の明細は上書きされます）")) return;
+        feeRateInput.value = "11";
+        autoFeeInput.checked = true;
+        buildFixed([
+          { name: "Amazon出品料", amount: "5390" },
+          { name: "リサーチツール", amount: "" },
+          { name: "出品ツール", amount: "20000" },
+          { name: "外注費", amount: "" },
+          { name: "経費（発送代行・梱包資材など）", amount: "" },
+          { name: "仕入・仕入後キャンセル", amount: "" }
+        ]);
+        tableBody.innerHTML = "";
+        var y = new Date().getFullYear();
+        var m = pad(new Date().getMonth() + 1);
+        [
+          { date: y + "-" + m + "-01", sales: "1980", cost: "300", shipMethod: "ネコポス", expense: "0", name: "ブロマイド", orderNo: "250-111", buyer: "山田", stock: "在庫あり", mail: "送信済み" },
+          { date: y + "-" + m + "-02", sales: "3980", cost: "800", shipMethod: "ネコポス", expense: "0", name: "マスコット", orderNo: "250-112", buyer: "佐藤", stock: "在庫あり", mail: "送信済み" },
+          { date: y + "-" + m + "-03", sales: "2980", cost: "500", shipMethod: "ゆうパケット", expense: "50", name: "ぬいぐるみ", orderNo: "250-113", buyer: "鈴木", stock: "在庫なし", mail: "未送信" },
+          { date: y + "-" + m + "-05", sales: "4980", cost: "1200", shipMethod: "宅急便コンパクト", expense: "0", name: "フィギュア", orderNo: "250-114", buyer: "田中", stock: "在庫あり", mail: "未送信" },
+          { date: y + "-" + m + "-08", sales: "1580", cost: "200", shipMethod: "クリックポスト", expense: "0", name: "缶バッジ", orderNo: "250-115", buyer: "伊藤", stock: "在庫あり", mail: "送信済み" }
+        ].forEach(function (r) {
+          var row = createRow(r);
+          if (autoShipInput.checked && r.shipMethod) {
+            row.querySelector(".ship").value = String(SHIP_PRESETS[r.shipMethod] || 0);
+          }
+        });
+        for (var i = 0; i < 7; i++) createRow();
+        monthFilter.value = y + "-" + m;
+        recalculateAll();
+        showToast("サンプルデータを入力しました ✅");
+      }
+
+      // Events
+      document.getElementById("btnAddRow").addEventListener("click", function () {
+        createRow();
+        recalculateAll();
+      });
+      document.getElementById("btnAdd5").addEventListener("click", function () {
+        for (var i = 0; i < 5; i++) createRow();
+        recalculateAll();
+      });
+
+      function bindCsv(id) {
+        document.getElementById(id).addEventListener("click", downloadCsv);
+      }
+      bindCsv("btnCsv");
+      bindCsv("btnCsv2");
+
+      document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+
+      document.getElementById("btnClear").addEventListener("click", function () {
+        if (!window.confirm("全てのデータをクリアしますか?")) return;
+        feeRateInput.value = "15";
+        autoFeeInput.checked = true;
+        autoShipInput.checked = true;
+        monthFilter.value = "";
+        stockFilter.value = "all";
+        mailFilter.value = "all";
+        lowMarginOnly = false;
+        document.getElementById("btnLowMargin").classList.remove("on");
+        buildFixed(DEFAULT_FIXED);
+        initRows(INITIAL_ROWS);
+        showToast("データをクリアしました");
+      });
+
+      document.getElementById("btnSave").addEventListener("click", function () {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          showToast("データを保存しました ✅");
+        } catch (e) {
+          showToast("保存に失敗しました");
+        }
+      });
+
+      document.getElementById("btnLoad").addEventListener("click", function () {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            showToast("保存データがありません");
+            return;
+          }
+          loadData(JSON.parse(raw));
+          showToast("データを読み込みました ✅");
+        } catch (e) {
+          showToast("読み込みに失敗しました");
+        }
+      });
+
+      document.getElementById("btnSample").addEventListener("click", loadSample);
+
+      document.getElementById("btnLowMargin").addEventListener("click", function () {
+        lowMarginOnly = !lowMarginOnly;
+        this.classList.toggle("on", lowMarginOnly);
+        recalculateAll();
+      });
+
+      [feeRateInput, monthFilter, stockFilter, mailFilter].forEach(function (el) {
+        el.addEventListener("input", function () {
+          if (el === feeRateInput) sanitizeNumberInput(el);
+          recalculateAll();
+        });
+        el.addEventListener("change", recalculateAll);
+      });
+
+      autoFeeInput.addEventListener("change", recalculateAll);
+      autoShipInput.addEventListener("change", recalculateAll);
+
+      // Init
+      formatHeaderDate();
+      var now = new Date();
+      monthFilter.value = now.getFullYear() + "-" + pad(now.getMonth() + 1);
+      buildFixed(DEFAULT_FIXED);
+      initRows(INITIAL_ROWS);
+    })();
+  </script>
+</body>
+</html>
